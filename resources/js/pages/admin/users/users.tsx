@@ -1,20 +1,20 @@
-import UserItem from "@/components/admin/users/user-item";
-import { EmptyState } from "@/components/app/empty-state";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import Pagination from "@/components/dashboard/pagination";
-import FiltersContainer from "@/components/filters/filters-container";
-import ResetFilters from "@/components/filters/reset-filters";
-import { SearchFilter } from "@/components/filters/search-filter";
-import { SelectFilter } from "@/components/filters/select-filter";
-import { useDashboardSearch } from "@/hooks/use-dashboard-search";
-import { admin } from "@/routes";
-import routes from "@/routes/admin/users";
-import { UserDetails } from "@/types";
-import { SelectOption } from "@/types/forms";
-import { Pagination as PaginationType } from "@/types/pagination";
-import { Head } from "@inertiajs/react";
-import { Users } from "lucide-react";
+import UserItem from '@/components/admin/users/user-item';
+import { EmptyState } from '@/components/app/empty-state';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import Pagination from '@/components/dashboard/pagination';
+import FiltersContainer from '@/components/filters/filters-container';
+import ResetFilters from '@/components/filters/reset-filters';
+import { SearchFilter } from '@/components/filters/search-filter';
+import { SelectFilter } from '@/components/filters/select-filter';
+import { useDashboardSearch } from '@/hooks/use-dashboard-search';
+import { admin } from '@/routes';
+import routes from '@/routes/admin/users';
+import { UserDetails } from '@/types';
+import { SelectOption } from '@/types/forms';
+import { Pagination as PaginationType } from '@/types/pagination';
+import { Head } from '@inertiajs/react';
+import { Users } from 'lucide-react';
 
 type UserFilters = {
     search?: string;
@@ -87,7 +87,7 @@ export default function UsersPage({
                     description="No hay cuentas que coincidan con los criterios de búsqueda o filtros seleccionados."
                 />
             ) : (
-                <div className="space-y-3 my-10">
+                <div className="my-10 space-y-3">
                     {users.data.map((user) => (
                         <UserItem key={user.id} user={user} />
                     ))}
@@ -101,7 +101,7 @@ export default function UsersPage({
 
 UsersPage.layout = {
     breadcrumbs: [
-        { title: "Administración", href: admin() },
-        { title: "Usuarios", href: routes.index() },
+        { title: 'Administración', href: admin() },
+        { title: 'Usuarios', href: routes.index() },
     ],
 };

@@ -1,20 +1,20 @@
-import StatusBadge from "@/components/app/status-badge";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import StatusBadge from '@/components/app/status-badge';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardFooter,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { formatDateTime } from "@/lib/date";
-import { formatMoney } from "@/lib/money";
-import { confirmation } from "@/routes/orders";
-import { Order } from "@/types/orders/orders";
-import { Link } from "@inertiajs/react";
-import { Clock, ExternalLink, MapPin } from "lucide-react";
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { formatDateTime } from '@/lib/date';
+import { formatMoney } from '@/lib/money';
+import { confirmation } from '@/routes/orders';
+import { Order } from '@/types/orders/orders';
+import { Link } from '@inertiajs/react';
+import { Clock, ExternalLink, MapPin } from 'lucide-react';
 
 type OrderItemProps = {
     order: Order;
@@ -33,14 +33,14 @@ export default function OrderItem({ order }: OrderItemProps) {
                             <Badge
                                 variant={
                                     order.home_delivery
-                                        ? "outline"
-                                        : "secondary"
+                                        ? 'outline'
+                                        : 'secondary'
                                 }
                                 className="text-xs"
                             >
                                 {order.home_delivery
-                                    ? "A domicilio"
-                                    : "En local"}
+                                    ? 'A domicilio'
+                                    : 'En local'}
                             </Badge>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -70,15 +70,25 @@ export default function OrderItem({ order }: OrderItemProps) {
             </CardHeader>
 
             <CardContent className="space-y-3 pt-4">
+                {order.home_delivery && order.delivery_time != null && (
+                    <div className="flex items-center gap-2 rounded-md border border-primary/20 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary">
+                        <Clock className="size-4 shrink-0" />
+                        <span>
+                            Tiempo estimado de entrega:{' '}
+                            <strong>~{order.delivery_time} minutos</strong>
+                        </span>
+                    </div>
+                )}
+
                 {order.home_delivery && order.address && (
                     <div className="flex items-start gap-2 rounded-md border bg-muted/20 p-2.5 text-xs text-muted-foreground">
                         <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                         <div>
                             <span className="font-semibold text-foreground">
                                 {order.address.name}:
-                            </span>{" "}
-                            {order.address.street}{" "}
-                            {order.address.number || "S/N"},{" "}
+                            </span>{' '}
+                            {order.address.street}{' '}
+                            {order.address.number || 'S/N'},{' '}
                             {order.address.colony}, {order.address.city}
                         </div>
                     </div>
@@ -118,7 +128,7 @@ export default function OrderItem({ order }: OrderItemProps) {
                     {order.items.reduce(
                         (acc, i) => acc + (i.pivot?.quantity || 0),
                         0,
-                    )}{" "}
+                    )}{' '}
                     productos
                 </span>
                 <div className="flex items-center gap-2">

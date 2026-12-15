@@ -18,17 +18,18 @@ class UpdateOrderStatusAction
         Order $order,
         OrderStatusesEnum $newStatus,
         User $performedBy,
+        ?int $deliveryTime = null,
     ): Order {
-        if (!($performedBy->isAdmin() || $performedBy->isEmployee())) {
+        if (! ($performedBy->isAdmin() || $performedBy->isEmployee())) {
             throw ValidationException::withMessages([
-                "status" =>
-                    "Solo administradores o empleados pueden modificar el estado de una orden.",
+                'status' => 'Solo administradores o empleados pueden modificar el estado de una orden.',
             ]);
         }
 
         $updatedOrder = DB::transaction(function () use (
             $order,
             $newStatus,
+            $deliveryTime,
         ): Order {
             $lockedOrder = Order::whereKey($order->id)
                 ->lockForUpdate()
@@ -38,20 +39,25 @@ class UpdateOrderStatusAction
                 $lockedOrder->home_delivery,
             );
 
-            if (!in_array($newStatus, $allowedTransitions, true)) {
+            if (! in_array($newStatus, $allowedTransitions, true)) {
                 $currentLabel = $lockedOrder->status->label();
                 $newLabel = $newStatus->label();
-                $typeLabel = $lockedOrder->home_delivery ? "delivery" : "local";
+                $typeLabel = $lockedOrder->home_delivery ? 'delivery' : 'local';
 
                 throw ValidationException::withMessages([
-                    "status" =>
-                        "Transición no permitida de '{$currentLabel}' a '" .
-                        $newLabel .
+                    'status' => "Transición no permitida de '{$currentLabel}' a '".
+                        $newLabel.
                         "' para pedidos de tipo {$typeLabel}.",
                 ]);
             }
 
             $lockedOrder->status = $newStatus;
+
+            if ($lockedOrder->home_delivery && $newStatus === OrderStatusesEnum::Preparing) {
+                $lockedOrder->delivery_time = $deliveryTime ?? $lockedOrder->delivery_time ?? 35;
+            } elseif ($lockedOrder->home_delivery && $deliveryTime !== null) {
+                $lockedOrder->delivery_time = $deliveryTime;
+            }
 
             if ($newStatus === OrderStatusesEnum::Complete) {
                 $lockedOrder->completed_at = now();
@@ -64,7 +70,7 @@ class UpdateOrderStatusAction
 
         broadcast(new OrderChanged($updatedOrder))->toOthers();
 
-        if (!$updatedOrder->home_delivery) {
+        if (! $updatedOrder->home_delivery) {
             OrderDisplayUpdated::dispatch($updatedOrder);
         }
 

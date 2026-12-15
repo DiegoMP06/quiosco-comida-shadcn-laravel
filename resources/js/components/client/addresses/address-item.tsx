@@ -1,18 +1,18 @@
-import ConfirmDialog from "@/components/app/confirm-dialog";
-import { Button } from "@/components/ui/button";
+import ConfirmDialog from '@/components/app/confirm-dialog';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardFooter,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import userAddresses from "@/routes/user-addresses";
-import { UserAddress } from "@/types/client/addresses";
-import { Link, router } from "@inertiajs/react";
-import { Edit2, MapPin, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
+} from '@/components/ui/card';
+import userAddresses from '@/routes/user-addresses';
+import { UserAddress } from '@/types/client/addresses';
+import { Link, router } from '@inertiajs/react';
+import { Edit2, MapPin, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 type AddressItemProps = {
     address: UserAddress;
@@ -27,7 +27,7 @@ export default function AddressItem({ address }: AddressItemProps) {
         router.delete(userAddresses.destroy({ user_address: address.id }), {
             preserveScroll: true,
             onSuccess: () => {
-                toast.success("La dirección se elimino correctamente");
+                toast.success('La dirección se elimino correctamente');
             },
             onError(errors) {
                 Object.values(errors).forEach((e) => toast.error(e));

@@ -18,41 +18,43 @@ class UserController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        $this->authorize("viewAny", User::class);
+        $this->authorize('viewAny', User::class);
 
         $users = User::query()
             ->when(
-                $request->string("search")->trim()->value(),
-                fn(Builder $query, string $search) => $query
-                    ->where("name", "like", "%{$search}%")
-                    ->orWhere("phone", "like", "%{$search}%")
-                    ->orWhere("email", "like", "%{$search}%"),
+                $request->string('search')->trim()->value(),
+                fn (Builder $query, string $search) => $query->where(
+                    fn (Builder $q) => $q
+                        ->where('name', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%"),
+                ),
             )
             ->when(
-                $request->string("role")->trim()->value(),
-                fn(Builder $query, $role) => $query->where("role", $role),
+                $request->string('role')->trim()->value(),
+                fn (Builder $query, $role) => $query->where('role', $role),
             )
-            ->when($request->string("status")->trim()->value(), function (
+            ->when($request->string('status')->trim()->value(), function (
                 Builder $query,
                 string $status,
             ) {
                 if ($status === UserStatusesEnum::Blocked->value) {
-                    return $query->whereNotNull("blocked_at");
+                    return $query->whereNotNull('blocked_at');
                 }
 
                 if ($status === UserStatusesEnum::Suspended->value) {
                     return $query
-                        ->whereNull("blocked_at")
-                        ->where("suspended_until", ">", now());
+                        ->whereNull('blocked_at')
+                        ->where('suspended_until', '>', now());
                 }
 
                 if ($status === UserStatusesEnum::Active->value) {
                     return $query
-                        ->whereNull("blocked_at")
+                        ->whereNull('blocked_at')
                         ->where(function ($q) {
-                            $q->whereNull("suspended_until")->orWhere(
-                                "suspended_until",
-                                "<=",
+                            $q->whereNull('suspended_until')->orWhere(
+                                'suspended_until',
+                                '<=',
                                 now(),
                             );
                         });
@@ -60,15 +62,15 @@ class UserController extends Controller
 
                 return $query;
             })
-            ->latest("id")
+            ->latest('id')
             ->paginate(15)
             ->withQueryString();
 
-        return Inertia::render("admin/users/users", [
-            "users" => UserResource::collection($users)->withDetails(),
-            "filters" => $request->only(["search", "role", "status"]),
-            "roles" => RolesEnum::options(),
-            "statuses" => UserStatusesEnum::options(),
+        return Inertia::render('admin/users/users', [
+            'users' => UserResource::collection($users)->withDetails(),
+            'filters' => $request->only(['search', 'role', 'status']),
+            'roles' => RolesEnum::options(),
+            'statuses' => UserStatusesEnum::options(),
         ]);
     }
 }

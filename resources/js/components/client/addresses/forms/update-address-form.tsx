@@ -1,12 +1,12 @@
-import FormContainer from "@/components/app/form-container";
-import { DraftUserAddress, UserAddress } from "@/types/client/addresses";
-import React, { useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
-import CommonAddressForm from "./common-address-form";
-import { Button } from "@/components/ui/button";
-import { router } from "@inertiajs/react";
-import userAddresses from "@/routes/user-addresses";
-import { toast } from "sonner";
+import FormContainer from '@/components/app/form-container';
+import { DraftUserAddress, UserAddress } from '@/types/client/addresses';
+import React, { useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import CommonAddressForm from './common-address-form';
+import { Button } from '@/components/ui/button';
+import { router } from '@inertiajs/react';
+import userAddresses from '@/routes/user-addresses';
+import { toast } from 'sonner';
 
 type UpdateAddressFormProps = {
     address: UserAddress;
@@ -18,17 +18,17 @@ export default function UpdateAddressForm({ address }: UpdateAddressFormProps) {
     const defaultValues: DraftUserAddress = {
         name: address.name,
         street: address.street,
-        number: address.number || "",
+        number: address.number || '',
         colony: address.colony,
         city: address.city,
-        zip: address.zip || "",
-        description: address.description || "",
+        zip: address.zip || '',
+        description: address.description || '',
         lat:
-            typeof address.lat === "number"
+            typeof address.lat === 'number'
                 ? address.lat
                 : Number.parseFloat(address.lat),
         lng:
-            typeof address.lng === "number"
+            typeof address.lng === 'number'
                 ? address.lng
                 : Number.parseFloat(address.lng),
     };
@@ -46,7 +46,7 @@ export default function UpdateAddressForm({ address }: UpdateAddressFormProps) {
                 Object.values(errors).forEach((e) => toast.error(e));
             },
             onSuccess() {
-                toast.success("La Dirección se edito Correctamente");
+                toast.success('La Dirección se edito Correctamente');
             },
         });
     };

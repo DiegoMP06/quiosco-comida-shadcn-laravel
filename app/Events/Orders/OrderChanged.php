@@ -25,12 +25,12 @@ class OrderChanged implements ShouldBroadcastNow
      */
     public function broadcastOn(): array
     {
-        return [new PrivateChannel("orders.admin")];
+        return [new PrivateChannel('orders.admin')];
     }
 
     public function broadcastAs(): string
     {
-        return "order.admin.updated";
+        return 'order.admin.updated';
     }
 
     /**
@@ -40,6 +40,6 @@ class OrderChanged implements ShouldBroadcastNow
      */
     public function broadcastWith(): array
     {
-        return ["id" => $this->order->id];
+        return ['id' => $this->order->id];
     }
 }

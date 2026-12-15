@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useCartStore } from "@/stores/cart";
-import React from "react";
-import CheckoutItem from "./checkout-item";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useCartStore } from '@/stores/cart';
+import React from 'react';
+import CheckoutItem from './checkout-item';
 
 export default function CheckoutItemsContainer() {
     const getTotalCount = useCartStore((state) => state.getTotalCount);

@@ -16,21 +16,21 @@ class OrderBoardController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        $this->authorize("viewAny", Order::class);
+        $this->authorize('viewAny', Order::class);
 
         $orders = Order::query()
-            ->where("home_delivery", false)
-            ->whereIn("status", [
+            ->where('home_delivery', false)
+            ->whereIn('status', [
                 OrderStatusesEnum::Pending->value,
                 OrderStatusesEnum::Preparing->value,
                 OrderStatusesEnum::Ready->value,
             ])
-            ->with(["items", "user", "items.product"])
+            ->with(['items', 'user', 'items.product'])
             ->oldest()
             ->get();
 
-        return Inertia::render("admin/order-board", [
-            "orders" => OrderResource::collection($orders),
+        return Inertia::render('admin/order-board', [
+            'orders' => OrderResource::collection($orders),
         ]);
     }
 }

@@ -19,10 +19,10 @@ class CheckoutController extends Controller
             ? $user->addresses()->latest()->get()
             : [];
 
-        return Inertia::render("client/checkout", [
-            "addresses" => $addresses,
-            "new_address_id" => $request->session()->has("new_address_id")
-                ? $request->session()->get("new_address_id")
+        return Inertia::render('client/checkout', [
+            'addresses' => $addresses,
+            'new_address_id' => $request->session()->has('new_address_id')
+                ? $request->session()->get('new_address_id')
                 : null,
         ]);
     }

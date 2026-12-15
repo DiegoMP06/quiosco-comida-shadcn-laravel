@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/button";
-import { CardHeader, CardTitle } from "@/components/ui/card";
-import { useCartStore } from "@/stores/cart";
-import { Store } from "lucide-react";
-import React from "react";
+import { Button } from '@/components/ui/button';
+import { CardHeader, CardTitle } from '@/components/ui/card';
+import { useCartStore } from '@/stores/cart';
+import { Store } from 'lucide-react';
+import React from 'react';
 
 export default function SidebarHeader() {
     const clearCart = useCartStore((state) => state.clearCart);

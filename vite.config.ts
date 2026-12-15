@@ -45,6 +45,8 @@ export default defineConfig({
             'node_modules/**',
             'public/**',
             'bootstrap/ssr/**',
+            '.agent/**',
+            'prompts/**',
             'tailwind.config.js',
             'resources/js/actions/**',
             'resources/js/components/ui/*',
@@ -65,6 +67,8 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
+            '.agent/**',
+            'prompts/**',
             'composer.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',

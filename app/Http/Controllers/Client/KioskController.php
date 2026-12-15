@@ -18,48 +18,48 @@ class KioskController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        $categories = ProductCategory::orderBy("name")->get();
+        $categories = ProductCategory::orderBy('name')->get();
 
         $currentCategory =
-            $request->integer("category") ?: $categories->first()?->id;
+            $request->integer('category') ?: $categories->first()?->id;
 
         $products = Product::query()
-            ->where("available", true)
+            ->where('available', true)
             ->when(
-                $request->string("search")->trim()->value(),
-                fn(Builder $query, string $search) => $query->where(
-                    "name",
-                    "like",
+                $request->string('search')->trim()->value(),
+                fn (Builder $query, string $search) => $query->where(
+                    'name',
+                    'like',
                     "%{$search}%",
                 ),
             )
             ->when(
                 $currentCategory,
-                fn(Builder $query, int $category) => $query->where(
-                    "product_category_id",
+                fn (Builder $query, int $category) => $query->where(
+                    'product_category_id',
                     $category,
                 ),
             )
             ->with([
-                "category",
-                "media",
-                "variants" => fn($query) => $query
-                    ->where("available", true)
-                    ->orderBy("price"),
+                'category',
+                'media',
+                'variants' => fn ($query) => $query
+                    ->where('available', true)
+                    ->orderBy('price'),
             ])
             ->whereHas(
-                "variants",
-                fn($query) => $query->where("available", true),
+                'variants',
+                fn ($query) => $query->where('available', true),
             )
             ->get();
 
-        return Inertia::render("client/kiosk", [
-            "categories" => ProductCategoryResource::collection($categories),
-            "filters" => [
-                ...$request->only("search"),
-                "category" => $currentCategory,
+        return Inertia::render('client/kiosk', [
+            'categories' => ProductCategoryResource::collection($categories),
+            'filters' => [
+                ...$request->only('search'),
+                'category' => $currentCategory,
             ],
-            "products" => ProductResource::collection($products),
+            'products' => ProductResource::collection($products),
         ]);
     }
 }

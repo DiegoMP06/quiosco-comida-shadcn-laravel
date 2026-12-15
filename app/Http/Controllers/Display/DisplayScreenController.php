@@ -16,18 +16,18 @@ class DisplayScreenController extends Controller
     public function __invoke(): Response
     {
         $orders = Order::query()
-            ->where("home_delivery", false)
-            ->whereIn("status", [
+            ->where('home_delivery', false)
+            ->whereIn('status', [
                 OrderStatusesEnum::Pending->value,
                 OrderStatusesEnum::Preparing->value,
                 OrderStatusesEnum::Ready->value,
             ])
-            ->with(["user"])
+            ->with(['user'])
             ->oldest()
             ->get();
 
-        return Inertia::render("display/screen", [
-            "orders" => OrderResource::collection($orders),
+        return Inertia::render('display/screen', [
+            'orders' => OrderResource::collection($orders)->forPublicDisplay(),
         ]);
     }
 }

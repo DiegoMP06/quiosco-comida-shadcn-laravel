@@ -22,12 +22,12 @@ class UserStatusController extends Controller
         Request $request,
         BlockUserAction $action,
     ): RedirectResponse {
-        $this->authorize("block", $user);
+        $this->authorize('block', $user);
 
         $action->handle(target: $user, performedBy: $request->user());
 
         return back()->with(
-            "success",
+            'success',
             "El usuario {$user->name} ha sido bloqueado exitosamente.",
         );
     }
@@ -37,12 +37,12 @@ class UserStatusController extends Controller
         Request $request,
         UnblockUserAction $action,
     ): RedirectResponse {
-        $this->authorize("unblock", $user);
+        $this->authorize('unblock', $user);
 
         $action->handle(target: $user);
 
         return back()->with(
-            "success",
+            'success',
             "Se ha retirado el bloqueo al usuario {$user->name}.",
         );
     }
@@ -52,19 +52,19 @@ class UserStatusController extends Controller
         SuspendUserRequest $request,
         SuspendUserAction $action,
     ): RedirectResponse {
-        $this->authorize("suspend", $user);
+        $this->authorize('suspend', $user);
 
         $validated = $request->validated();
 
         $action->handle(
             target: $user,
-            until: Carbon::parse($validated["suspended_until"]),
-            reason: $validated["suspension_reason"],
+            until: Carbon::parse($validated['suspended_until']),
+            reason: $validated['suspension_reason'],
             performedBy: $request->user(),
         );
 
         return back()->with(
-            "success",
+            'success',
             "El usuario {$user->name} ha sido suspendido exitosamente.",
         );
     }
@@ -74,12 +74,12 @@ class UserStatusController extends Controller
         Request $request,
         UnsuspendUserAction $action,
     ): RedirectResponse {
-        $this->authorize("unsuspend", $user);
+        $this->authorize('unsuspend', $user);
 
         $action->handle(target: $user);
 
         return back()->with(
-            "success",
+            'success',
             "Se ha levantado la suspensión al usuario {$user->name}.",
         );
     }

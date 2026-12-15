@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { MAX_ORDER_ITEMS, MIN_ORDER_ITEMS } from "@/consts/cart";
-import { formatMoney } from "@/lib/money";
-import { useCartStore } from "@/stores/cart";
-import { OrderItem } from "@/types/kiosk/order";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Button } from '@/components/ui/button';
+import { MAX_ORDER_ITEMS, MIN_ORDER_ITEMS } from '@/consts/cart';
+import { formatMoney } from '@/lib/money';
+import { useCartStore } from '@/stores/cart';
+import { OrderItem } from '@/types/kiosk/order';
+import { Minus, Plus, Trash2 } from 'lucide-react';
 
 type CheckoutItemProps = {
     item: OrderItem;
@@ -44,7 +44,7 @@ export default function CheckoutItem({ item }: CheckoutItemProps) {
                             <p className="truncate text-xs text-muted-foreground">
                                 {item.with_variants && (
                                     <span className="font-medium text-foreground">
-                                        {variant.name} •{" "}
+                                        {variant.name} •{' '}
                                     </span>
                                 )}
                                 {formatMoney(variant.price)} c/u

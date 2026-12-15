@@ -14,15 +14,15 @@ export type UserAddress = {
 
 export type DraftUserAddress = Pick<
     UserAddress,
-    | "name"
-    | "street"
-    | "number"
-    | "colony"
-    | "city"
-    | "zip"
-    | "description"
-    | "lat"
-    | "lng"
+    | 'name'
+    | 'street'
+    | 'number'
+    | 'colony'
+    | 'city'
+    | 'zip'
+    | 'description'
+    | 'lat'
+    | 'lng'
 > & {
-    in_checkout: boolean;
+    in_checkout?: boolean;
 };

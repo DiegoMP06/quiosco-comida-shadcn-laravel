@@ -1,8 +1,8 @@
-import StatusBadge from "@/components/app/status-badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatMoney } from "@/lib/money";
-import { Order } from "@/types/orders/orders";
-import { MapPin, Store } from "lucide-react";
+import StatusBadge from '@/components/app/status-badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatMoney } from '@/lib/money';
+import { Order } from '@/types/orders/orders';
+import { Clock, MapPin, Store } from 'lucide-react';
 
 type OrderConfirmContainerProps = {
     order: Order;
@@ -21,7 +21,7 @@ export default function OrderConfirmContainer({
                     <p className="mt-0.5 text-xs text-muted-foreground">
                         {order.customer_name
                             ? `Cliente: ${order.customer_name}`
-                            : ""}
+                            : ''}
                     </p>
                 </div>
                 <StatusBadge status={order.status} />
@@ -36,10 +36,17 @@ export default function OrderConfirmContainer({
                                 <p className="font-bold">Entrega a Domicilio</p>
                                 {order.address && (
                                     <p className="text-xs text-muted-foreground">
-                                        {order.address.street}{" "}
-                                        {order.address.number},{" "}
-                                        {order.address.colony},{" "}
+                                        {order.address.street}{' '}
+                                        {order.address.number},{' '}
+                                        {order.address.colony},{' '}
                                         {order.address.city}
+                                    </p>
+                                )}
+                                {order.delivery_time != null && (
+                                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-primary">
+                                        <Clock className="size-3.5" />
+                                        Tiempo estimado de entrega: ~
+                                        {order.delivery_time} minutos
                                     </p>
                                 )}
                             </div>

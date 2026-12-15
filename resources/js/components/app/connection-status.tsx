@@ -1,7 +1,6 @@
-import { getConnectionStateLabel } from "@/enums/echo";
-import { ConnectionState } from "@/hooks/use-reverb-connection";
-import { cn } from "@/lib/utils";
-import { Radio } from "lucide-react";
+import { ConnectionState, getConnectionStateLabel } from '@/enums/echo';
+import { cn } from '@/lib/utils';
+import { Radio } from 'lucide-react';
 
 type ConnectionStatusProps = {
     state: ConnectionState;
@@ -14,20 +13,20 @@ export function ConnectionStatus({
     className,
     showLabel = true,
 }: ConnectionStatusProps) {
-    const isConnected = state === "connected";
-    const isConnecting = state === "connecting";
+    const isConnected = state === 'connected';
+    const isConnecting = state === 'connecting';
 
     return (
         <div
             className={cn(
-                "inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-xs transition-colors",
+                'inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-xs transition-colors',
                 isConnected &&
-                    "border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+                    'border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
                 isConnecting &&
-                    "border border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+                    'border border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-400',
                 !isConnected &&
                     !isConnecting &&
-                    "border border-destructive/20 bg-destructive/10 text-destructive",
+                    'border border-destructive/20 bg-destructive/10 text-destructive',
                 className,
             )}
             title={`Estado de conexión WebSocket: ${state}`}
@@ -41,10 +40,10 @@ export function ConnectionStatus({
                 )}
                 <span
                     className={cn(
-                        "relative inline-flex size-2 rounded-full",
-                        isConnected && "bg-emerald-500",
-                        isConnecting && "bg-amber-500",
-                        !isConnected && !isConnecting && "bg-destructive",
+                        'relative inline-flex size-2 rounded-full',
+                        isConnected && 'bg-emerald-500',
+                        isConnecting && 'bg-amber-500',
+                        !isConnected && !isConnecting && 'bg-destructive',
                     )}
                 />
             </span>

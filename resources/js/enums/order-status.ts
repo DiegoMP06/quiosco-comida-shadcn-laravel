@@ -1,21 +1,21 @@
 export const OrderStatus = {
-    Pending: "pending",
-    Preparing: "preparing",
-    Ready: "ready",
-    Sent: "sent",
-    Complete: "complete",
-    Canceled: "canceled",
+    Pending: 'pending',
+    Preparing: 'preparing',
+    Ready: 'ready',
+    Sent: 'sent',
+    Complete: 'complete',
+    Canceled: 'canceled',
 } as const;
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-    [OrderStatus.Pending]: "Pendiente",
-    [OrderStatus.Preparing]: "En preparación",
-    [OrderStatus.Ready]: "Listo",
-    [OrderStatus.Sent]: "Enviado",
-    [OrderStatus.Complete]: "Completado",
-    [OrderStatus.Canceled]: "Cancelado",
+    [OrderStatus.Pending]: 'Pendiente',
+    [OrderStatus.Preparing]: 'En preparación',
+    [OrderStatus.Ready]: 'Listo',
+    [OrderStatus.Sent]: 'Enviado',
+    [OrderStatus.Complete]: 'Completado',
+    [OrderStatus.Canceled]: 'Cancelado',
 };
 
 export function getOrderStatusLabel(

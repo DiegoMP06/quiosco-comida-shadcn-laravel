@@ -1,11 +1,8 @@
-import { useCurrentTime } from "@/hooks/use-current-time";
-import { useReverbConnection } from "@/hooks/use-reverb-connection";
-import { router } from "@inertiajs/react";
-import { Clock, Utensils } from "lucide-react";
-import { useCallback } from "react";
-import ConnectionStatus from "../../app/connection-status";
-import ToggleScreenButton from "./toggle-screen-button";
-import { ConnectionState } from "@/enums/echo";
+import { useCurrentTime } from '@/hooks/use-current-time';
+import { Clock, Utensils } from 'lucide-react';
+import ConnectionStatus from '@/components/app/connection-status';
+import ToggleScreenButton from './toggle-screen-button';
+import { ConnectionState } from '@/enums/echo';
 
 type ScreenHeaderProps = {
     connectionState: ConnectionState;

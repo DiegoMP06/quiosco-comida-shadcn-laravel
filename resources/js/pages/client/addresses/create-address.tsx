@@ -1,8 +1,8 @@
-import CreateAddressForm from "@/components/client/addresses/forms/create-address-form";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import routes from "@/routes/user-addresses";
-import { Head } from "@inertiajs/react";
+import CreateAddressForm from '@/components/client/addresses/forms/create-address-form';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import routes from '@/routes/user-addresses';
+import { Head } from '@inertiajs/react';
 
 export default function CreateAddressPage() {
     return (
@@ -25,7 +25,7 @@ export default function CreateAddressPage() {
 
 CreateAddressPage.layout = {
     breadcrumbs: [
-        { title: "Direcciones", href: routes.index() },
-        { title: "Nueva Dirección", href: routes.create() },
+        { title: 'Direcciones', href: routes.index() },
+        { title: 'Nueva Dirección', href: routes.create() },
     ],
 };

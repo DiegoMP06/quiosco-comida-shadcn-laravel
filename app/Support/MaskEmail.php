@@ -15,20 +15,20 @@ class MaskEmail
      */
     public static function mask(?string $email): ?string
     {
-        if (!$email || !str_contains($email, "@")) {
+        if (! $email || ! str_contains($email, '@')) {
             return null;
         }
 
-        [$username, $domain] = explode("@", $email, 2);
+        [$username, $domain] = explode('@', $email, 2);
 
         $len = mb_strlen($username);
 
         if ($len <= 1) {
-            return "*****@" . $domain;
+            return '*****@'.$domain;
         }
 
         $firstChar = mb_substr($username, 0, 1);
 
-        return $firstChar . "****@" . $domain;
+        return $firstChar.'****@'.$domain;
     }
 }

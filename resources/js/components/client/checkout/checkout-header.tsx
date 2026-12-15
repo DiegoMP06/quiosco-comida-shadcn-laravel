@@ -1,9 +1,9 @@
-import { useCartHydrated } from "@/hooks/use-cart-hydrated";
-import { kiosk } from "@/routes";
-import { useCartStore } from "@/stores/cart";
-import { Link } from "@inertiajs/react";
-import { ArrowLeft } from "lucide-react";
-import { useMemo } from "react";
+import { useCartHydrated } from '@/hooks/use-cart-hydrated';
+import { kiosk } from '@/routes';
+import { useCartStore } from '@/stores/cart';
+import { Link } from '@inertiajs/react';
+import { ArrowLeft } from 'lucide-react';
+import { useMemo } from 'react';
 
 export default function CheckoutHeader() {
     const getTotalCount = useCartStore((state) => state.getTotalCount);
@@ -25,7 +25,7 @@ export default function CheckoutHeader() {
                 <h1 className="text-lg font-bold">Resumen de tu Pedido</h1>
                 {hydrated && (
                     <div className="w-24 text-right text-xs text-muted-foreground">
-                        {totalCount} {totalCount === 1 ? "ítem" : "ítems"}
+                        {totalCount} {totalCount === 1 ? 'ítem' : 'ítems'}
                     </div>
                 )}
             </div>

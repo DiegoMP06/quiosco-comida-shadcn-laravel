@@ -1,6 +1,7 @@
 ---
 description: Porta una pantalla o controlador de la v12 a la v13 (argumento: ruta del archivo v12)
 ---
+
 1. Activa el skill `port-from-v12` y lee `docs/MIGRACION.md`.
 2. Lee el archivo v12 indicado por el usuario (solo lectura) y los archivos que usa (store, helpers, controlador, tipos).
 3. Describe en 5–8 líneas qué hace y qué defectos de la v12 NO deben repetirse.

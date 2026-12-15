@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#9f0712" />
+        <title>Entregas Guardadas (Offline) - Quiosco Web</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                --bg: #f8fafc;
+                --card: #ffffff;
+                --text: #0f172a;
+                --muted: #64748b;
+                --border: #e2e8f0;
+                --primary: #9f0712;
+                --primary-soft: rgba(159, 7, 18, 0.1);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #09090b;
+                    --card: #18181b;
+                    --text: #fafafa;
+                    --muted: #a1a1aa;
+                    --border: #27272a;
+                    --primary: #ef4444;
+                    --primary-soft: rgba(239, 68, 68, 0.15);
+                }
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    Roboto,
+                    sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.5;
+            }
+            .container {
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 1.25rem;
+            }
+            .header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                margin-bottom: 1.25rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .badge-offline {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                background: var(--primary-soft);
+                color: var(--primary);
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 0.25rem 0.6rem;
+                border-radius: 999px;
+            }
+            .card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 0.75rem;
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+            .card-title {
+                margin: 0;
+                font-size: 1rem;
+                font-weight: 700;
+            }
+            .muted {
+                color: var(--muted);
+                font-size: 0.8rem;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.4rem;
+                padding: 0.5rem 0.85rem;
+                border-radius: 0.5rem;
+                font-size: 0.825rem;
+                font-weight: 600;
+                text-decoration: none;
+                cursor: pointer;
+                border: 1px solid var(--border);
+                background: var(--card);
+                color: var(--text);
+            }
+            .btn-primary {
+                background: var(--primary);
+                border-color: var(--primary);
+                color: #ffffff;
+            }
+            .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-top: 0.75rem;
+            }
+            .box {
+                background: rgba(100, 116, 139, 0.08);
+                border-radius: 0.5rem;
+                padding: 0.65rem 0.75rem;
+                margin-top: 0.65rem;
+                font-size: 0.85rem;
+            }
+            .items {
+                margin: 0.65rem 0 0;
+                padding-left: 1.1rem;
+                font-size: 0.825rem;
+            }
+            .empty {
+                text-align: center;
+                padding: 2.5rem 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <header class="header">
+                <div>
+                    <span class="badge-offline">Modo sin conexión</span>
+                    <h1 style="margin: 0.4rem 0 0; font-size: 1.25rem">
+                        Entregas guardadas (Offline)
+                    </h1>
+                    <p class="muted" style="margin: 0.2rem 0 0">
+                        Órdenes descargadas en este dispositivo (expiran en 24
+                        horas).
+                    </p>
+                </div>
+                <button
+                    class="btn"
+                    type="button"
+                    onclick="window.location.reload()"
+                >
+                    Reintentar conexión
+                </button>
+            </header>
+
+            <section id="orders-root"></section>
+        </main>
+
+        <script>
+            (function () {
+                const DB_NAME = 'quiosco-delivery-offline';
+                const STORE_NAME = 'orders';
+                const root = document.getElementById('orders-root');
+
+                function formatMoney(cents) {
+                    return new Intl.NumberFormat('es-MX', {
+                        style: 'currency',
+                        currency: 'MXN',
+                    }).format((cents || 0) / 100);
+                }
+
+                function escapeHtml(str) {
+                    return String(str ?? '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
+                function openDb() {
+                    return new Promise((resolve, reject) => {
+                        const req = indexedDB.open(DB_NAME, 1);
+                        req.onupgradeneeded = () => {
+                            const db = req.result;
+                            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                                db.createObjectStore(STORE_NAME, {
+                                    keyPath: 'id',
+                                });
+                            }
+                        };
+                        req.onsuccess = () => resolve(req.result);
+                        req.onerror = () => reject(req.error);
+                    });
+                }
+
+                async function loadOrders() {
+                    try {
+                        const db = await openDb();
+                        const tx = db.transaction(STORE_NAME, 'readwrite');
+                        const store = tx.objectStore(STORE_NAME);
+                        const now = Date.now();
+
+                        const all = await new Promise((resolve, reject) => {
+                            const req = store.getAll();
+                            req.onsuccess = () => resolve(req.result || []);
+                            req.onerror = () => reject(req.error);
+                        });
+
+                        const valid = [];
+                        for (const order of all) {
+                            if (order.expires_at && now >= order.expires_at) {
+                                store.delete(order.id);
+                            } else {
+                                valid.push(order);
+                            }
+                        }
+
+                        render(valid);
+                    } catch {
+                        root.innerHTML =
+                            '<div class="card empty"><p class="muted">No se pudieron leer las órdenes guardadas.</p></div>';
+                    }
+                }
+
+                function render(orders) {
+                    if (!orders.length) {
+                        root.innerHTML =
+                            '<div class="card empty"><p style="font-weight:700;margin:0;">No hay entregas guardadas</p><p class="muted">Cuando tengas conexión, entra a la Cola de Delivery y presiona "Guardar offline" en los pedidos que vas a repartir.</p></div>';
+                        return;
+                    }
+
+                    root.innerHTML = orders
+                        .map((order) => {
+                            const addr = order.address;
+                            const addrText = addr
+                                ? `${escapeHtml(addr.street)} ${escapeHtml(addr.number || 'S/N')}, ${escapeHtml(addr.colony)}, ${escapeHtml(addr.city)}${addr.zip ? ' (CP ' + escapeHtml(addr.zip) + ')' : ''}`
+                                : 'Sin dirección registrada';
+
+                            const hasCoords =
+                                addr && addr.lat != null && addr.lng != null;
+                            const mapsUrl = hasCoords
+                                ? `https://www.google.com/maps?q=${addr.lat},${addr.lng}`
+                                : addr
+                                  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addrText)}`
+                                  : null;
+
+                            const hoursLeft = Math.max(
+                                1,
+                                Math.ceil(
+                                    ((order.expires_at || Date.now()) -
+                                        Date.now()) /
+                                        3600000,
+                                ),
+                            );
+
+                            const itemsHtml = (order.items || [])
+                                .map(
+                                    (item) =>
+                                        `<li><strong>${item.quantity}x</strong> ${escapeHtml(item.name)}${item.variant_name ? ' (' + escapeHtml(item.variant_name) + ')' : ''}</li>`,
+                                )
+                                .join('');
+
+                            return `
+                                <article class="card">
+                                    <div style="display:flex;justify-content:space-between;gap:0.5rem;align-items:flex-start;">
+                                        <div>
+                                            <h2 class="card-title">${escapeHtml(order.customer_name)}</h2>
+                                            <div class="muted">Orden #${order.id}${order.delivery_time ? ' • Est. ' + order.delivery_time + ' min' : ''} • Expira en ~${hoursLeft} h</div>
+                                        </div>
+                                        <strong>${formatMoney(order.total)}</strong>
+                                    </div>
+
+                                    <div class="box">
+                                        <div><strong>${escapeHtml(addr?.name || 'Dirección')}:</strong> ${addrText}</div>
+                                        ${addr?.description ? `<div class="muted" style="margin-top:0.25rem;font-style:italic;">Ref: ${escapeHtml(addr.description)}</div>` : ''}
+                                        ${hasCoords ? `<div class="muted" style="margin-top:0.25rem;">Coords: ${addr.lat}, ${addr.lng}</div>` : ''}
+                                    </div>
+
+                                    <ul class="items">${itemsHtml}</ul>
+
+                                    <div class="actions">
+                                        ${order.phone ? `<a class="btn btn-primary" href="tel:${escapeHtml(order.phone)}">Llamar: ${escapeHtml(order.phone)}</a>` : ''}
+                                        ${mapsUrl ? `<a class="btn" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>` : ''}
+                                    </div>
+                                </article>
+                            `;
+                        })
+                        .join('');
+                }
+
+                loadOrders();
+            })();
+        </script>
+    </body>
+</html>

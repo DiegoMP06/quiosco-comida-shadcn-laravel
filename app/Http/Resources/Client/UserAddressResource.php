@@ -15,17 +15,17 @@ class UserAddressResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "number" => $this->number ?? null,
-            "street" => $this->street,
-            "colony" => $this->colony,
-            "city" => $this->city,
-            "zip" => $this->zip ?? null,
-            "lat" => $this->lat,
-            "lng" => $this->lng,
-            "description" => $this->description ?? null,
-            "user_id" => $this->user_id,
+            'id' => $this->id,
+            'name' => $this->name,
+            'number' => $this->number ?? null,
+            'street' => $this->street,
+            'colony' => $this->colony,
+            'city' => $this->city,
+            'zip' => $this->zip ?? null,
+            'lat' => $this->lat,
+            'lng' => $this->lng,
+            'description' => $this->description ?? null,
+            'user_id' => $this->user_id,
         ];
     }
 }

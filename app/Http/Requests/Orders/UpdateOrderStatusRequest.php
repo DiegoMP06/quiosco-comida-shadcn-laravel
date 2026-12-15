@@ -22,6 +22,7 @@ class UpdateOrderStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::enum(OrderStatusesEnum::class)],
+            'delivery_time' => ['nullable', 'integer', 'min:1', 'max:240'],
         ];
     }
 
@@ -33,6 +34,9 @@ class UpdateOrderStatusRequest extends FormRequest
         return [
             'status.required' => 'El estado de la orden es obligatorio.',
             'status.enum' => 'El estado seleccionado no es válido.',
+            'delivery_time.integer' => 'El tiempo de entrega debe ser un número entero en minutos.',
+            'delivery_time.min' => 'El tiempo de entrega debe ser de al menos 1 minuto.',
+            'delivery_time.max' => 'El tiempo de entrega no puede exceder los 240 minutos.',
         ];
     }
 }

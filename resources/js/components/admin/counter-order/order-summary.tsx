@@ -1,9 +1,9 @@
-import CheckoutItem from "@/components/client/checkout/checkout-item";
-import { Separator } from "@/components/ui/separator";
-import { formatMoney } from "@/lib/money";
-import { useCartStore } from "@/stores/cart";
-import { ShoppingBag } from "lucide-react";
-import { useMemo } from "react";
+import CheckoutItem from '@/components/client/checkout/checkout-item';
+import { Separator } from '@/components/ui/separator';
+import { formatMoney } from '@/lib/money';
+import { useCartStore } from '@/stores/cart';
+import { ShoppingBag } from 'lucide-react';
+import { useMemo } from 'react';
 
 export default function OrderSummary() {
     const order = useCartStore((state) => state.order);
@@ -22,7 +22,7 @@ export default function OrderSummary() {
                     </p>
                 </div>
             ) : (
-                <div className=" divide-y overflow-y-auto pr-1">
+                <div className="divide-y overflow-y-auto pr-1">
                     {order.map((item) => (
                         <CheckoutItem key={item.id} item={item} />
                     ))}

@@ -37,20 +37,20 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $updated_at
  */
 #[Fillable([
-    "name",
-    "email",
-    "password",
-    "phone",
-    "role",
-    "blocked_at",
-    "suspended_until",
-    "suspension_reason",
+    'name',
+    'email',
+    'password',
+    'phone',
+    'role',
+    'blocked_at',
+    'suspended_until',
+    'suspension_reason',
 ])]
 #[Hidden([
-    "password",
-    "two_factor_secret",
-    "two_factor_recovery_codes",
-    "remember_token",
+    'password',
+    'two_factor_secret',
+    'two_factor_recovery_codes',
+    'remember_token',
 ])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
@@ -68,11 +68,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     protected function casts(): array
     {
         return [
-            "email_verified_at" => "datetime",
-            "password" => "hashed",
-            "two_factor_confirmed_at" => "datetime",
-            "blocked_at" => "datetime",
-            "suspended_until" => "datetime",
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'two_factor_confirmed_at' => 'datetime',
+            'blocked_at' => 'datetime',
+            'suspended_until' => 'datetime',
         ];
     }
 
@@ -104,7 +104,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     public function isActive(): bool
     {
-        return !$this->isBlocked() && !$this->isSuspended();
+        return ! $this->isBlocked() && ! $this->isSuspended();
     }
 
     public function isCurrentUser(int $paramUserId): bool

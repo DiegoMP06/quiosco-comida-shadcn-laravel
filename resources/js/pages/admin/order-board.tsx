@@ -1,18 +1,18 @@
-import OrderBoardColumn from "@/components/admin/order-board/order-board-column";
-import { ConnectionStatus } from "@/components/app/connection-status";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import { Button } from "@/components/ui/button";
-import { OrderStatus } from "@/enums/order-status";
-import { useReverbConnection } from "@/hooks/use-reverb-connection";
-import echo from "@/lib/echo";
-import { admin } from "@/routes";
-import { board } from "@/routes/admin";
-import { Order } from "@/types/orders/orders";
-import { Head, router } from "@inertiajs/react";
-import { CheckCircle, Clock, Flame, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
+import OrderBoardColumn from '@/components/admin/order-board/order-board-column';
+import { ConnectionStatus } from '@/components/app/connection-status';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import { Button } from '@/components/ui/button';
+import { OrderStatus } from '@/enums/order-status';
+import { useReverbConnection } from '@/hooks/use-reverb-connection';
+import echo from '@/lib/echo';
+import { admin } from '@/routes';
+import { board } from '@/routes/admin';
+import { Order } from '@/types/orders/orders';
+import { Head, router } from '@inertiajs/react';
+import { CheckCircle, Clock, Flame, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
 type OrderBoardProps = {
     orders: Order[];
@@ -23,7 +23,7 @@ export default function OrderBoardPage({ orders }: OrderBoardProps) {
 
     const handleReconnect = useCallback(() => {
         router.reload({
-            only: ["orders"],
+            only: ['orders'],
         });
     }, []);
 
@@ -32,15 +32,15 @@ export default function OrderBoardPage({ orders }: OrderBoardProps) {
     useEffect(() => {
         if (!echo) return;
 
-        const channel = echo.private("orders.admin");
+        const channel = echo.private('orders.admin');
 
-        channel.listen(".order.admin.updated", () => {
+        channel.listen('.order.admin.updated', () => {
             handleReconnect();
         });
 
         return () => {
-            channel.stopListening(".order.admin.updated");
-            echo.leave("orders.admin");
+            channel.stopListening('.order.admin.updated');
+            echo.leave('orders.admin');
         };
     }, []);
 
@@ -49,10 +49,10 @@ export default function OrderBoardPage({ orders }: OrderBoardProps) {
 
         setIsRefreshing(true);
         router.reload({
-            only: ["orders"],
+            only: ['orders'],
             onFinish: () => {
                 setIsRefreshing(false);
-                toast.success("Tablero actualizado");
+                toast.success('Tablero actualizado');
             },
         });
     };
@@ -98,7 +98,7 @@ export default function OrderBoardPage({ orders }: OrderBoardProps) {
                             className="gap-2 font-semibold"
                         >
                             <RefreshCw
-                                className={`size-4 ${isRefreshing ? "animate-spin" : ""}`}
+                                className={`size-4 ${isRefreshing ? 'animate-spin' : ''}`}
                             />
                             Actualizar Tablero
                         </Button>
@@ -134,7 +134,7 @@ export default function OrderBoardPage({ orders }: OrderBoardProps) {
 
 OrderBoardPage.layout = {
     breadcrumbs: [
-        { title: "Administración", href: admin() },
-        { title: "Tablero de Pedidos", href: board() },
+        { title: 'Administración', href: admin() },
+        { title: 'Tablero de Pedidos', href: board() },
     ],
 };

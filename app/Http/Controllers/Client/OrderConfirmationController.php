@@ -14,10 +14,21 @@ class OrderConfirmationController extends Controller
 {
     public function __invoke(Request $request, Order $order)
     {
-        $order->load(["address", "items", "items.product"]);
+        if ($order->user_id !== null) {
+            $this->authorize('view', $order);
+        } else {
+            $sessionOrderId = (int) $request->session()->get('last_guest_order_id');
+            $canViewAsStaff = $request->user()?->can('view', $order) ?? false;
 
-        return Inertia::render("client/order-confirmation", [
-            "order" => new OrderResource($order),
+            if ($sessionOrderId !== $order->id && ! $canViewAsStaff) {
+                abort(403, 'No tienes autorización para consultar este pedido.');
+            }
+        }
+
+        $order->load(['address', 'items', 'items.product']);
+
+        return Inertia::render('client/order-confirmation', [
+            'order' => new OrderResource($order),
         ]);
     }
 }

@@ -1,21 +1,21 @@
-import ProductItem from "@/components/admin/products/product-item";
-import EmptyState from "@/components/app/empty-state";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import Pagination from "@/components/dashboard/pagination";
-import { AvailabilityFilter } from "@/components/filters/availability-filter";
-import FiltersContainer from "@/components/filters/filters-container";
-import ResetFilters from "@/components/filters/reset-filters";
-import { SearchFilter } from "@/components/filters/search-filter";
-import { SelectFilter } from "@/components/filters/select-filter";
-import { useDashboardSearch } from "@/hooks/use-dashboard-search";
-import routes from "@/routes/products";
-import { SelectOption } from "@/types/forms";
-import { type Pagination as PaginationType } from "@/types/pagination";
-import { ProductCategory } from "@/types/products/categories";
-import { Product } from "@/types/products/products";
-import { Head } from "@inertiajs/react";
-import { ChefHat } from "lucide-react";
+import ProductItem from '@/components/admin/products/product-item';
+import EmptyState from '@/components/app/empty-state';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import Pagination from '@/components/dashboard/pagination';
+import { AvailabilityFilter } from '@/components/filters/availability-filter';
+import FiltersContainer from '@/components/filters/filters-container';
+import ResetFilters from '@/components/filters/reset-filters';
+import { SearchFilter } from '@/components/filters/search-filter';
+import { SelectFilter } from '@/components/filters/select-filter';
+import { useDashboardSearch } from '@/hooks/use-dashboard-search';
+import routes from '@/routes/products';
+import { SelectOption } from '@/types/forms';
+import { type Pagination as PaginationType } from '@/types/pagination';
+import { ProductCategory } from '@/types/products/categories';
+import { Product } from '@/types/products/products';
+import { Head } from '@inertiajs/react';
+import { ChefHat } from 'lucide-react';
 
 type ProductFilters = {
     search?: string;
@@ -88,8 +88,8 @@ export default function ProductsPage({
                     title="No se encontraron productos"
                     description={
                         hasActiveFilters
-                            ? "No se encontraron productos con los filtros seleccionados"
-                            : "No hay Productos Creados"
+                            ? 'No se encontraron productos con los filtros seleccionados'
+                            : 'No hay Productos Creados'
                     }
                 />
             ) : (

@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { kiosk } from "@/routes";
-import { orders } from "@/routes/client";
-import { Auth } from "@/types";
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowLeft, Utensils } from "lucide-react";
+import { Button } from '@/components/ui/button';
+import { kiosk } from '@/routes';
+import { orders } from '@/routes/client';
+import { Auth } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
+import { ArrowLeft, Utensils } from 'lucide-react';
 
 export default function OrderConfirmFooter() {
     const { auth } = usePage<{ auth?: Auth }>().props;

@@ -3,6 +3,7 @@
 Lee `docs/MIGRACION.md` completo y el skill `pest-testing`.
 
 ## Tareas
+
 1. **Auditoría contra el documento**: recorre `docs/MIGRACION.md` sección por sección y marca ✅/❌ cada punto con evidencia (archivo/test). Corrige lo faltante.
 2. **Pruebas Pest completas** (órdenes, Policies por rol, bloqueo/suspensión, transiciones, broadcasting, IDOR, paridad enum PHP↔TS). Cobertura de todas las Actions.
 3. **Calidad**: `vendor/bin/pint`, `pnpm run lint`, `pnpm run format`, `pnpm run types:check`, `php artisan test`. Cero errores y cero warnings relevantes.
@@ -12,4 +13,5 @@ Lee `docs/MIGRACION.md` completo y el skill `pest-testing`.
 7. **Reporte final**: lista de lo hecho, decisiones tomadas, deuda pendiente y siguientes pasos (p. ej. reactivar `routes/api.php` para la app móvil).
 
 ## Criterios de aceptación
+
 `migrate:fresh --seed` + `composer dev` funcionan desde cero y todos los comandos de calidad pasan.

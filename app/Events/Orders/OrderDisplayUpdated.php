@@ -24,12 +24,12 @@ class OrderDisplayUpdated implements ShouldBroadcastNow
      */
     public function broadcastOn(): array
     {
-        return [new Channel("orders.display")];
+        return [new Channel('orders.display')];
     }
 
     public function broadcastAs(): string
     {
-        return "order.display.updated";
+        return 'order.display.updated';
     }
 
     /**
@@ -39,6 +39,6 @@ class OrderDisplayUpdated implements ShouldBroadcastNow
      */
     public function broadcastWith(): array
     {
-        return ["id" => $this->order->id];
+        return ['id' => $this->order->id];
     }
 }

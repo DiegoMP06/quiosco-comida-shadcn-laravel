@@ -18,19 +18,21 @@ class UpdateOrderStatusController extends Controller
         UpdateOrderStatusRequest $request,
         UpdateOrderStatusAction $action,
     ): Response {
-        $this->authorize("update", $order);
+        $this->authorize('update', $order);
 
-        $status = OrderStatusesEnum::from($request->validated("status"));
+        $status = OrderStatusesEnum::from($request->validated('status'));
+        $deliveryTime = $request->validated('delivery_time');
 
         $action->handle(
             order: $order,
             newStatus: $status,
             performedBy: $request->user(),
+            deliveryTime: $deliveryTime !== null ? (int) $deliveryTime : null,
         );
 
         return back()->with(
-            "success",
-            "Estado de la orden actualizado con éxito.",
+            'success',
+            'Estado de la orden actualizado con éxito.',
         );
     }
 }

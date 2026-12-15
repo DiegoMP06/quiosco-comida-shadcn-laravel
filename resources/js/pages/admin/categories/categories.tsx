@@ -1,11 +1,11 @@
-import CategoryItem from "@/components/admin/categories/category-item";
-import EmptyState from "@/components/app/empty-state";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import routes from "@/routes/product-categories";
-import { ProductCategory } from "@/types/products/categories";
-import { Head } from "@inertiajs/react";
-import { Utensils } from "lucide-react";
+import CategoryItem from '@/components/admin/categories/category-item';
+import EmptyState from '@/components/app/empty-state';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import routes from '@/routes/product-categories';
+import { ProductCategory } from '@/types/products/categories';
+import { Head } from '@inertiajs/react';
+import { Utensils } from 'lucide-react';
 
 type CategoriesPageProps = {
     categories: ProductCategory[];
@@ -44,7 +44,7 @@ export default function CategoriesPage({ categories }: CategoriesPageProps) {
 CategoriesPage.layout = {
     breadcrumbs: [
         {
-            title: "Categorías",
+            title: 'Categorías',
             href: routes.index(),
         },
     ],

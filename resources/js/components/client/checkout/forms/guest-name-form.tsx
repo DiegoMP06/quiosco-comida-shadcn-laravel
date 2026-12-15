@@ -1,10 +1,10 @@
-import InputError from "@/components/app/input-error";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useCartHydrated } from "@/hooks/use-cart-hydrated";
-import { cn } from "@/lib/utils";
-import { useCartStore } from "@/stores/cart";
-import { useState } from "react";
+import InputError from '@/components/app/input-error';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useCartHydrated } from '@/hooks/use-cart-hydrated';
+import { cn } from '@/lib/utils';
+import { useCartStore } from '@/stores/cart';
+import { useState } from 'react';
 
 type GuestNameFormProps = {
     externalError?: string;
@@ -20,51 +20,51 @@ export default function GuestNameForm({
     const hydrated = useCartHydrated();
     const [touched, setTouched] = useState(false);
 
-    const safeValue = hydrated ? customerName : "";
+    const safeValue = hydrated ? customerName : '';
 
     const localError =
         touched && !safeValue.trim()
-            ? "El nombre es obligatorio para tomar la orden"
+            ? 'El nombre es obligatorio para tomar la orden'
             : undefined;
 
     const errorMessage = externalError ?? localError;
-    const inputId = isCounterOrder ? "counter-guest-name" : "guest-name";
+    const inputId = isCounterOrder ? 'counter-guest-name' : 'guest-name';
 
     return (
         <div
             className={
-                isCounterOrder ? "space-y-1.5" : "space-y-2 border-t pt-3"
+                isCounterOrder ? 'space-y-1.5' : 'space-y-2 border-t pt-3'
             }
         >
             <Label
                 htmlFor={inputId}
                 className={cn(
-                    "font-semibold",
-                    isCounterOrder ? "text-xs" : "text-sm",
+                    'font-semibold',
+                    isCounterOrder ? 'text-xs' : 'text-sm',
                 )}
             >
                 {isCounterOrder
-                    ? "Nombre del Cliente"
-                    : "Tu Nombre para el Pedido"}{" "}
+                    ? 'Nombre del Cliente'
+                    : 'Tu Nombre para el Pedido'}{' '}
                 <span className="text-destructive">*</span>
             </Label>
 
             <Input
                 id={inputId}
                 type="text"
-                autoComplete={isCounterOrder ? "off" : "name"}
+                autoComplete={isCounterOrder ? 'off' : 'name'}
                 maxLength={80}
                 placeholder={
-                    isCounterOrder ? "Ej. Roberto Martínez" : "Ej. Juan Pérez"
+                    isCounterOrder ? 'Ej. Roberto Martínez' : 'Ej. Juan Pérez'
                 }
                 value={safeValue}
                 onChange={(e) => setCustomerName(e.target.value)}
                 onBlur={() => setTouched(true)}
                 aria-invalid={Boolean(errorMessage)}
                 className={cn(
-                    isCounterOrder && "h-9",
+                    isCounterOrder && 'h-9',
                     errorMessage &&
-                        "border-destructive focus-visible:ring-destructive",
+                        'border-destructive focus-visible:ring-destructive',
                 )}
             />
 

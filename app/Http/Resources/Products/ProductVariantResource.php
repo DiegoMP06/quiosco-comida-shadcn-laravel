@@ -16,16 +16,16 @@ class ProductVariantResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "available" => (bool) $this->available,
-            "price" => $this->price,
-            "product_id" => $this->product_id,
-            "pivot" => $this->whenPivotLoaded(
-                "orders_products",
+            'id' => $this->id,
+            'name' => $this->name,
+            'available' => (bool) $this->available,
+            'price' => $this->price,
+            'product_id' => $this->product_id,
+            'pivot' => $this->whenPivotLoaded(
+                'orders_products',
                 new OrderProductResource($this->pivot),
             ),
-            "product" => ProductResource::make($this->whenLoaded("product")),
+            'product' => ProductResource::make($this->whenLoaded('product')),
         ];
     }
 }

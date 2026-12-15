@@ -18,7 +18,7 @@ class EnsureUserCheckout
         $user = $request->user();
 
         if ($user && ($user?->isAdmin() || $user?->isEmployee())) {
-            return redirect()->route("admin");
+            return redirect()->route('admin');
         }
 
         return $next($request);

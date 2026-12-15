@@ -1,14 +1,14 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatMoney } from "@/lib/money";
-import orders from "@/routes/orders";
-import { useCartStore } from "@/stores/cart";
-import { Auth } from "@/types";
-import { StoreOrder } from "@/types/kiosk/order";
-import { router, usePage } from "@inertiajs/react";
-import { CheckCircle2 } from "lucide-react";
-import { useMemo, useState } from "react";
-import { toast } from "sonner";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatMoney } from '@/lib/money';
+import orders from '@/routes/orders';
+import { useCartStore } from '@/stores/cart';
+import { Auth } from '@/types';
+import { StoreOrder } from '@/types/kiosk/order';
+import { router, usePage } from '@inertiajs/react';
+import { CheckCircle2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
 export default function CheckoutDetails() {
     const {
@@ -59,7 +59,7 @@ export default function CheckoutDetails() {
         router.post(orders.store(), data, {
             onSuccess() {
                 clearCart();
-                toast.success("¡Orden creada con éxito!");
+                toast.success('¡Orden creada con éxito!');
             },
             onError(errors) {
                 Object.values(errors).forEach((e) => toast.error(e));
@@ -95,7 +95,7 @@ export default function CheckoutDetails() {
                     onClick={handleSubmitOrder}
                 >
                     <CheckCircle2 className="size-5" />
-                    {loading ? "Procesando..." : "Confirmar y Pedir"}
+                    {loading ? 'Procesando...' : 'Confirmar y Pedir'}
                 </Button>
 
                 <p className="text-center text-xs text-muted-foreground">

@@ -1,17 +1,17 @@
-import MaskedEmail from "@/components/app/masked-email";
-import { Badge } from "@/components/ui/badge";
-import { Order } from "@/types/orders/orders";
+import MaskedEmail from '@/components/app/masked-email';
+import { Badge } from '@/components/ui/badge';
+import { Order } from '@/types/orders/orders';
 
 type ScreenOrderItemProps = {
     order: Order;
-    variant: "preparing" | "ready";
+    variant: 'preparing' | 'ready';
 };
 
 export default function ScreenOrderItem({
     order,
     variant,
 }: ScreenOrderItemProps) {
-    return variant === "preparing" ? (
+    return variant === 'preparing' ? (
         <div className="flex items-center justify-between gap-4 rounded-xl border bg-card/90 p-4 shadow-sm transition-all duration-300 motion-safe:animate-in motion-safe:zoom-in-95 motion-safe:fade-in sm:p-5">
             <div className="min-w-0 space-y-1">
                 {order.code ? (
@@ -36,7 +36,7 @@ export default function ScreenOrderItem({
                 variant="outline"
                 className="shrink-0 border-amber-500/40 text-xs font-bold text-amber-700 sm:text-sm dark:text-amber-300"
             >
-                {order.status === "preparing" ? "Preparando" : "En cola"}
+                {order.status === 'preparing' ? 'Preparando' : 'En cola'}
             </Badge>
         </div>
     ) : (

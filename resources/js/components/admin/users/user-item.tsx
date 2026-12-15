@@ -1,21 +1,41 @@
-import ConfirmDialog from "@/components/app/confirm-dialog";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { formatDateTime } from "@/lib/date";
-import { block, unblock, unsuspend } from "@/routes/admin/users";
-import { UserDetails } from "@/types";
-import { router } from "@inertiajs/react";
-import { Ban, Clock, Lock, Unlock, UserCheck } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
-import SuspendDialog from "./suspend-dialog";
+import ConfirmDialog from '@/components/app/confirm-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { getRoleLabel, Role } from '@/enums/roles';
+import { formatDateTime } from '@/lib/date';
+import {
+    block,
+    role as updateRole,
+    unblock,
+    unsuspend,
+} from '@/routes/admin/users';
+import { UserDetails } from '@/types';
+import { router } from '@inertiajs/react';
+import {
+    Ban,
+    Clock,
+    Lock,
+    Unlock,
+    UserCheck,
+    UserCog,
+    UserRound,
+} from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import SuspendDialog from './suspend-dialog';
 
 type UserItemProps = {
     user: UserDetails;
 };
 
-type ActiveModal = "block" | "unblock" | "suspend" | "unsuspend" | null;
+type ActiveModal =
+    | 'block'
+    | 'unblock'
+    | 'suspend'
+    | 'unsuspend'
+    | 'role'
+    | null;
 
 export default function UserItem({ user }: UserItemProps) {
     const [activeModal, setActiveModal] = useState<ActiveModal>(null);
@@ -32,7 +52,7 @@ export default function UserItem({ user }: UserItemProps) {
                 },
                 onError: (errors) => {
                     const firstError = Object.values(errors)[0];
-                    toast.error(firstError || "Error al bloquear usuario.");
+                    toast.error(firstError || 'Error al bloquear usuario.');
                 },
             },
         );
@@ -50,7 +70,7 @@ export default function UserItem({ user }: UserItemProps) {
                 },
                 onError: (errors) => {
                     const firstError = Object.values(errors)[0];
-                    toast.error(firstError || "Error al desbloquear usuario.");
+                    toast.error(firstError || 'Error al desbloquear usuario.');
                 },
             },
         );
@@ -68,7 +88,32 @@ export default function UserItem({ user }: UserItemProps) {
                 },
                 onError: (errors) => {
                     const firstError = Object.values(errors)[0];
-                    toast.error(firstError || "Error al levantar suspensión.");
+                    toast.error(firstError || 'Error al levantar suspensión.');
+                },
+            },
+        );
+    };
+
+    const nextRole = user.role === Role.Employee ? Role.Client : Role.Employee;
+    const nextRoleLabel = getRoleLabel(nextRole);
+
+    const handleRoleChange = () => {
+        router.patch(
+            updateRole({ user: user.id }),
+            { role: nextRole },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setActiveModal(null);
+                    toast.success(
+                        `Rol de ${user.name} actualizado a ${nextRoleLabel}.`,
+                    );
+                },
+                onError: (errors) => {
+                    const firstError = Object.values(errors)[0];
+                    toast.error(
+                        firstError || 'Error al actualizar el rol del usuario.',
+                    );
                 },
             },
         );
@@ -87,15 +132,15 @@ export default function UserItem({ user }: UserItemProps) {
                             </span>
                             <Badge
                                 variant={
-                                    user.role === "admin"
-                                        ? "default"
-                                        : user.role === "employee"
-                                          ? "secondary"
-                                          : "outline"
+                                    user.role === Role.Admin
+                                        ? 'default'
+                                        : user.role === Role.Employee
+                                          ? 'secondary'
+                                          : 'outline'
                                 }
                                 className="text-[10px] font-bold uppercase"
                             >
-                                {user.role}
+                                {getRoleLabel(user.role)}
                             </Badge>
 
                             {user.is_blocked ? (
@@ -130,7 +175,7 @@ export default function UserItem({ user }: UserItemProps) {
                         {user.is_suspended && user.suspended_until && (
                             <div className="mt-2 rounded border border-amber-500/20 bg-amber-500/10 p-2 text-[11px] text-amber-900 dark:text-amber-200">
                                 <p className="font-bold">
-                                    Suspendido hasta:{" "}
+                                    Suspendido hasta:{' '}
                                     {formatDateTime(user.suspended_until)}
                                 </p>
                                 {user.suspension_reason && (
@@ -149,12 +194,31 @@ export default function UserItem({ user }: UserItemProps) {
                             </span>
                         ) : (
                             <>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => setActiveModal('role')}
+                                    className="h-8 gap-1.5 text-xs font-semibold"
+                                >
+                                    {user.role === Role.Client ? (
+                                        <>
+                                            <UserCog className="size-3.5" />
+                                            Asignar Empleado
+                                        </>
+                                    ) : (
+                                        <>
+                                            <UserRound className="size-3.5" />
+                                            Regresar a Cliente
+                                        </>
+                                    )}
+                                </Button>
+
                                 {user.is_blocked ? (
                                     <Button
                                         size="sm"
                                         variant="outline"
                                         onClick={() =>
-                                            setActiveModal("unblock")
+                                            setActiveModal('unblock')
                                         }
                                         className="h-8 gap-1.5 border-emerald-500/30 text-xs font-semibold text-emerald-700 hover:bg-emerald-500/10"
                                     >
@@ -165,7 +229,7 @@ export default function UserItem({ user }: UserItemProps) {
                                     <Button
                                         size="sm"
                                         variant="destructive"
-                                        onClick={() => setActiveModal("block")}
+                                        onClick={() => setActiveModal('block')}
                                         className="h-8 gap-1.5 text-xs font-semibold"
                                     >
                                         <Lock className="size-3.5" />
@@ -178,7 +242,7 @@ export default function UserItem({ user }: UserItemProps) {
                                         size="sm"
                                         variant="outline"
                                         onClick={() =>
-                                            setActiveModal("unsuspend")
+                                            setActiveModal('unsuspend')
                                         }
                                         className="h-8 gap-1.5 border-amber-500/30 text-xs font-semibold text-amber-700 hover:bg-amber-500/10"
                                     >
@@ -191,7 +255,7 @@ export default function UserItem({ user }: UserItemProps) {
                                         variant="outline"
                                         disabled={user.is_blocked}
                                         onClick={() =>
-                                            setActiveModal("suspend")
+                                            setActiveModal('suspend')
                                         }
                                         className="h-8 gap-1.5 border-amber-500/30 text-xs font-semibold text-amber-700 hover:bg-amber-500/10"
                                     >
@@ -206,8 +270,8 @@ export default function UserItem({ user }: UserItemProps) {
             </Card>
 
             <ConfirmDialog
-                open={activeModal === "block"}
-                onOpenChange={(open) => setActiveModal(open ? "block" : null)}
+                open={activeModal === 'block'}
+                onOpenChange={(open) => setActiveModal(open ? 'block' : null)}
                 title={`¿Bloquear cuenta de ${user.name}?`}
                 description="El usuario será expulsado inmediatamente y no podrá iniciar sesión con contraseña ni con passkey hasta que un administrador retire el bloqueo manualmente."
                 confirmText="Sí, bloquear usuario"
@@ -216,8 +280,8 @@ export default function UserItem({ user }: UserItemProps) {
             />
 
             <ConfirmDialog
-                open={activeModal === "unblock"}
-                onOpenChange={(open) => setActiveModal(open ? "unblock" : null)}
+                open={activeModal === 'unblock'}
+                onOpenChange={(open) => setActiveModal(open ? 'unblock' : null)}
                 title={`¿Desbloquear cuenta de ${user.name}?`}
                 description="El usuario podrá volver a iniciar sesión y utilizar la plataforma normalmente."
                 confirmText="Sí, desbloquear"
@@ -226,9 +290,9 @@ export default function UserItem({ user }: UserItemProps) {
             />
 
             <ConfirmDialog
-                open={activeModal === "unsuspend"}
+                open={activeModal === 'unsuspend'}
                 onOpenChange={(open) =>
-                    setActiveModal(open ? "unsuspend" : null)
+                    setActiveModal(open ? 'unsuspend' : null)
                 }
                 title={`¿Levantar suspensión de ${user.name}?`}
                 description="Se reactivará el acceso del usuario antes del plazo programado."
@@ -237,9 +301,31 @@ export default function UserItem({ user }: UserItemProps) {
                 onConfirm={handleUnSuspend}
             />
 
+            <ConfirmDialog
+                open={activeModal === 'role'}
+                onOpenChange={(open) => setActiveModal(open ? 'role' : null)}
+                title={
+                    user.role === Role.Client
+                        ? `¿Asignar a ${user.name} como Empleado?`
+                        : `¿Regresar a ${user.name} a Cliente?`
+                }
+                description={
+                    user.role === Role.Client
+                        ? 'El usuario tendrá acceso al panel de mostrador, tablero de órdenes y cola de delivery.'
+                        : 'El usuario perderá el acceso al panel de empleados y volverá a tener permisos únicamente de cliente.'
+                }
+                confirmText={
+                    user.role === Role.Client
+                        ? 'Sí, asignar como Empleado'
+                        : 'Sí, regresar a Cliente'
+                }
+                variant="default"
+                onConfirm={handleRoleChange}
+            />
+
             <SuspendDialog
-                open={activeModal === "suspend"}
-                onOpenChange={(open) => setActiveModal(open ? "suspend" : null)}
+                open={activeModal === 'suspend'}
+                onOpenChange={(open) => setActiveModal(open ? 'suspend' : null)}
                 user={user}
             />
         </>

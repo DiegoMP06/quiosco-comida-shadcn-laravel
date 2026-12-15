@@ -1,13 +1,13 @@
-import { useCartHydrated } from "@/hooks/use-cart-hydrated";
-import { checkout } from "@/routes";
-import { orders } from "@/routes/client";
-import { useCartStore } from "@/stores/cart";
-import { Auth } from "@/types";
-import { Link, usePage } from "@inertiajs/react";
-import { ShoppingBag } from "lucide-react";
-import { useMemo } from "react";
-import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
+import { useCartHydrated } from '@/hooks/use-cart-hydrated';
+import { checkout } from '@/routes';
+import { orders } from '@/routes/client';
+import { useCartStore } from '@/stores/cart';
+import { Auth } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
+import { ShoppingBag } from 'lucide-react';
+import { useMemo } from 'react';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
 
 export default function KioskHeader() {
     const { auth } = usePage<{ auth: Auth }>().props;
@@ -28,7 +28,7 @@ export default function KioskHeader() {
                         <p className="text-xs text-muted-foreground">
                             {auth.user
                                 ? `Hola, ${auth.user.name}`
-                                : "Pedido en local"}
+                                : 'Pedido en local'}
                         </p>
                     </div>
                 </div>

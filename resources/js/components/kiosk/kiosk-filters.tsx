@@ -1,10 +1,10 @@
-import { useDashboardSearch } from "@/hooks/use-dashboard-search";
-import { KioskFilters as KioskFiltersType } from "@/pages/client/kiosk";
-import { kiosk } from "@/routes";
-import { ProductCategory } from "@/types/products/categories";
-import { SearchFilter } from "../filters/search-filter";
-import { cn } from "@/lib/utils";
-import ResetFilters from "../filters/reset-filters";
+import { useDashboardSearch } from '@/hooks/use-dashboard-search';
+import { KioskFilters as KioskFiltersType } from '@/pages/client/kiosk';
+import { kiosk } from '@/routes';
+import { ProductCategory } from '@/types/products/categories';
+import { SearchFilter } from '../filters/search-filter';
+import { cn } from '@/lib/utils';
+import ResetFilters from '../filters/reset-filters';
 
 type KioskFiltersProps = {
     categories: ProductCategory[];
@@ -27,7 +27,7 @@ export default function KioskFilters({
     });
 
     return (
-        <div className="max-w-7xl mx-auto my-6 px-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto my-6 flex max-w-7xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex scrollbar-none items-center gap-2 overflow-x-auto pb-2">
                 {categories.map((cat) => {
                     const isSelected =
@@ -40,8 +40,8 @@ export default function KioskFilters({
                             className={cn(
                                 `flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-base font-semibold transition-all`,
                                 isSelected
-                                    ? "bg-primary text-primary-foreground shadow-sm"
-                                    : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground",
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                    : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground',
                             )}
                         >
                             <span className="size-6">
@@ -50,7 +50,7 @@ export default function KioskFilters({
                                     alt={cat.name}
                                     width={24}
                                     height={24}
-                                    className="size-6 aspect-square"
+                                    className="aspect-square size-6"
                                 />
                             </span>
                             <span>{cat.name}</span>

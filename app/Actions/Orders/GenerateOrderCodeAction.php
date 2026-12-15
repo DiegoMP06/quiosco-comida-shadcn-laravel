@@ -10,7 +10,7 @@ use RuntimeException;
 
 class GenerateOrderCodeAction
 {
-    public const string ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    public const string ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
     private const int DEFAULT_LENGTH = 6;
 
@@ -42,7 +42,7 @@ class GenerateOrderCodeAction
     {
         if ($length < 1 || $maxAttempts < 1) {
             throw new InvalidArgumentException(
-                "La longitud del código y el número máximo de intentos deben ser mayores a cero.",
+                'La longitud del código y el número máximo de intentos deben ser mayores a cero.',
             );
         }
     }
@@ -50,7 +50,7 @@ class GenerateOrderCodeAction
     private function generateCandidate(int $length): string
     {
         $maxIndex = strlen(self::ALPHABET) - 1;
-        $code = "";
+        $code = '';
 
         for ($i = 0; $i < $length; $i++) {
             $code .= self::ALPHABET[random_int(0, $maxIndex)];
@@ -61,6 +61,6 @@ class GenerateOrderCodeAction
 
     private function isUnique(string $code): bool
     {
-        return !Order::where("code", $code)->exists();
+        return ! Order::where('code', $code)->exists();
     }
 }

@@ -11,7 +11,7 @@ test('admin can access user management page', function () {
     $this->actingAs($admin)->get(route('admin.users.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('admin/users/index')
+            ->component('admin/users/users')
             ->has('users.data')
             ->has('filters')
             ->has('roles')
@@ -22,8 +22,26 @@ test('employee and client cannot access user management page', function () {
     $employee = User::factory()->employee()->create();
     $client = User::factory()->client()->create();
 
-    $this->actingAs($employee)->get(route('admin.users.index'))->assertForbidden();
-    $this->actingAs($client)->get(route('admin.users.index'))->assertForbidden();
+    $this->actingAs($employee)->get(route('admin.users.index'))->assertRedirect(route('admin'));
+    $this->actingAs($client)->get(route('admin.users.index'))->assertRedirect(route('dashboard'));
+});
+
+test('admin can filter users by search and role together without SQL precedence leak', function () {
+    $admin = User::factory()->admin()->create(['name' => 'Admin Principal']);
+    $matchingEmployee = User::factory()->employee()->create(['name' => 'Carlos Perez']);
+    User::factory()->client()->create(['name' => 'Carlos Cliente']);
+
+    $this->actingAs($admin)
+        ->get(route('admin.users.index', [
+            'search' => 'Carlos',
+            'role' => 'employee',
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('admin/users/users')
+            ->has('users.data', 1)
+            ->where('users.data.0.id', $matchingEmployee->id)
+        );
 });
 
 test('admin can block and unblock a client user', function () {

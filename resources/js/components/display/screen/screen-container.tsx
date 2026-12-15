@@ -1,8 +1,8 @@
-import { Badge } from "@/components/ui/badge";
-import { OrderStatus } from "@/enums/order-status";
-import { Order } from "@/types/orders/orders";
-import { CheckCircle2, Flame, Utensils } from "lucide-react";
-import ScreenOrderItem from "./screen-order-item";
+import { Badge } from '@/components/ui/badge';
+import { OrderStatus } from '@/enums/order-status';
+import { Order } from '@/types/orders/orders';
+import { CheckCircle2, Flame, Utensils } from 'lucide-react';
+import ScreenOrderItem from './screen-order-item';
 
 type ScreenContainerProps = {
     orders: Order[];

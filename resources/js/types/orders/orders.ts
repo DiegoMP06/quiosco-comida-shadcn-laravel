@@ -1,9 +1,9 @@
-import { OrderStatus } from "@/enums/order-status";
-import { UserAddress } from "../client/addresses";
-import { ProductVariant } from "../products/products";
-import { User } from "../auth";
+import { OrderStatus } from '@/enums/order-status';
+import { UserAddress } from '../client/addresses';
+import { ProductVariant } from '../products/products';
+import { User } from '../auth';
 
-export type MaskUser = Pick<User, "id" | "email" | "name" | "phone">;
+export type MaskUser = Pick<User, 'id' | 'email' | 'name' | 'phone'>;
 
 export type Order = {
     id: number;

@@ -16,21 +16,21 @@ class DeliveryQueueController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        $this->authorize("viewAny", Order::class);
+        $this->authorize('viewAny', Order::class);
 
         $orders = Order::query()
-            ->where("home_delivery", true)
-            ->whereIn("status", [
+            ->where('home_delivery', true)
+            ->whereIn('status', [
                 OrderStatusesEnum::Pending->value,
                 OrderStatusesEnum::Preparing->value,
                 OrderStatusesEnum::Sent->value,
             ])
-            ->with(["items", "items.product", "user", "address"])
+            ->with(['items', 'items.product', 'user', 'address'])
             ->oldest()
             ->get();
 
-        return Inertia::render("admin/delivery-queue", [
-            "orders" => OrderResource::collection($orders),
+        return Inertia::render('admin/delivery-queue', [
+            'orders' => OrderResource::collection($orders),
         ]);
     }
 }

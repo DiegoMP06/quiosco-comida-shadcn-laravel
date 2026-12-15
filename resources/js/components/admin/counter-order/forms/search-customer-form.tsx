@@ -1,16 +1,16 @@
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import orders from "@/routes/orders";
-import { useCartStore } from "@/stores/cart";
-import { MaskUser } from "@/types/orders/orders";
-import { AlertCircle, CheckCircle2, Loader2, Search, X } from "lucide-react";
-import React, { useEffect, useState } from "react";
-import { toast } from "sonner";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import orders from '@/routes/orders';
+import { useCartStore } from '@/stores/cart';
+import { MaskUser } from '@/types/orders/orders';
+import { AlertCircle, CheckCircle2, Loader2, Search, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { toast } from 'sonner';
 
 export default function SearchCustomerForm() {
     const setCustomerId = useCartStore((state) => state.setCustomerId);
-    const [searchQuery, setSearchQuery] = useState("");
+    const [searchQuery, setSearchQuery] = useState('');
     const [isSearching, setIsSearching] = useState(false);
     const [searchError, setSearchError] = useState<string | null>(null);
     const [foundCustomer, setFoundCustomer] = useState<MaskUser | null>(null);
@@ -18,7 +18,7 @@ export default function SearchCustomerForm() {
     const handleClearCustomer = () => {
         setCustomerId(null);
         setFoundCustomer(null);
-        setSearchQuery("");
+        setSearchQuery('');
         setSearchError(null);
     };
 
@@ -39,8 +39,8 @@ export default function SearchCustomerForm() {
                 orders.customer.search({ query: { search: trimmedQuery } }).url,
                 {
                     headers: {
-                        Accept: "application/json",
-                        "X-Requested-With": "XMLHttpRequest",
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
                     },
                 },
             );
@@ -66,10 +66,10 @@ export default function SearchCustomerForm() {
             setSearchError(
                 validationMessage ||
                     data.message ||
-                    "No se encontró ningún cliente activo con esos datos.",
+                    'No se encontró ningún cliente activo con esos datos.',
             );
         } catch {
-            setSearchError("Error de conexión al consultar el servidor.");
+            setSearchError('Error de conexión al consultar el servidor.');
         } finally {
             setIsSearching(false);
         }
@@ -126,7 +126,7 @@ export default function SearchCustomerForm() {
                             {foundCustomer.email}
                             {foundCustomer.phone
                                 ? ` • Tel: ${foundCustomer.phone}`
-                                : ""}
+                                : ''}
                         </div>
                     </div>
 

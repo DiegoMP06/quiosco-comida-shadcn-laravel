@@ -1,8 +1,8 @@
-import React from "react";
-import CheckoutItemsContainer from "./checkout-items-container";
-import CheckoutDetails from "./checkout-details";
-import CheckoutAddress from "./checkout-address";
-import { UserAddress } from "@/types/client/addresses";
+import React from 'react';
+import CheckoutItemsContainer from './checkout-items-container';
+import CheckoutDetails from './checkout-details';
+import CheckoutAddress from './checkout-address';
+import { UserAddress } from '@/types/client/addresses';
 
 type CheckoutContainerProps = {
     addresses: UserAddress[];

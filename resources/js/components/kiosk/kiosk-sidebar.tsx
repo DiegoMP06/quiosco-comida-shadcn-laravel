@@ -1,11 +1,11 @@
-import { useCartHydrated } from "@/hooks/use-cart-hydrated";
-import { formatMoney } from "@/lib/money";
-import { checkout } from "@/routes";
-import { useCartStore } from "@/stores/cart";
-import { Link } from "@inertiajs/react";
-import { ArrowRight } from "lucide-react";
-import { useMemo } from "react";
-import { Button } from "../ui/button";
+import { useCartHydrated } from '@/hooks/use-cart-hydrated';
+import { formatMoney } from '@/lib/money';
+import { checkout } from '@/routes';
+import { useCartStore } from '@/stores/cart';
+import { Link } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
+import { useMemo } from 'react';
+import { Button } from '../ui/button';
 
 export default function KioskSidebar() {
     const order = useCartStore((state) => state.order);
@@ -29,7 +29,7 @@ export default function KioskSidebar() {
             <div className="container mx-auto flex items-center justify-between">
                 <div>
                     <p className="text-xs text-muted-foreground">
-                        {cartCount} {cartCount === 1 ? "producto" : "productos"}{" "}
+                        {cartCount} {cartCount === 1 ? 'producto' : 'productos'}{' '}
                         en el carrito
                     </p>
                     <p className="text-xl font-black text-primary">

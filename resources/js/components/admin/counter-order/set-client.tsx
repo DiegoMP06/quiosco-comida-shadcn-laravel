@@ -1,9 +1,9 @@
-import GuestNameForm from "@/components/client/checkout/forms/guest-name-form";
-import { cn } from "@/lib/utils";
-import { useCartStore } from "@/stores/cart";
-import { UserCheck, UserX } from "lucide-react";
-import { useEffect, useState } from "react";
-import SearchCustomerForm from "./forms/search-customer-form";
+import GuestNameForm from '@/components/client/checkout/forms/guest-name-form';
+import { cn } from '@/lib/utils';
+import { useCartStore } from '@/stores/cart';
+import { UserCheck, UserX } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import SearchCustomerForm from './forms/search-customer-form';
 
 export default function SetClient() {
     const setCustomerName = useCartStore((state) => state.setCustomerName);
@@ -14,7 +14,7 @@ export default function SetClient() {
         if (withAccount === hasAccount) return;
 
         setHasAccount(withAccount);
-        setCustomerName("");
+        setCustomerName('');
         setCustomerId(null);
     };
 
@@ -33,10 +33,10 @@ export default function SetClient() {
                     type="button"
                     onClick={() => handleModeChange(false)}
                     className={cn(
-                        "flex items-center justify-center gap-1.5 rounded-md py-1.5 transition-all",
+                        'flex items-center justify-center gap-1.5 rounded-md py-1.5 transition-all',
                         !hasAccount
-                            ? "bg-background text-foreground shadow"
-                            : "text-muted-foreground hover:text-foreground",
+                            ? 'bg-background text-foreground shadow'
+                            : 'text-muted-foreground hover:text-foreground',
                     )}
                 >
                     <UserX className="size-3.5" />
@@ -47,10 +47,10 @@ export default function SetClient() {
                     type="button"
                     onClick={() => handleModeChange(true)}
                     className={cn(
-                        "flex items-center justify-center gap-1.5 rounded-md py-1.5 transition-all",
+                        'flex items-center justify-center gap-1.5 rounded-md py-1.5 transition-all',
                         hasAccount
-                            ? "bg-background text-foreground shadow"
-                            : "text-muted-foreground hover:text-foreground",
+                            ? 'bg-background text-foreground shadow'
+                            : 'text-muted-foreground hover:text-foreground',
                     )}
                 >
                     <UserCheck className="size-3.5" />

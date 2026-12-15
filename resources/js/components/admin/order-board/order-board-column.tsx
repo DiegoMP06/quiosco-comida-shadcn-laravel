@@ -1,8 +1,8 @@
-import { Badge } from "@/components/ui/badge";
-import { OrderStatus } from "@/enums/order-status";
-import { Order } from "@/types/orders/orders";
-import { ReactNode } from "react";
-import OrderItem from "./order-item";
+import { Badge } from '@/components/ui/badge';
+import { OrderStatus } from '@/enums/order-status';
+import { Order } from '@/types/orders/orders';
+import { ReactNode } from 'react';
+import OrderItem from './order-item';
 
 type OrderBoardColumnProps = {
     title: string;

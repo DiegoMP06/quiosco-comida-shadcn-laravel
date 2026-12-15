@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
 export function useFullScreen() {
     const [isFullScreen, setIsFullScreen] = useState(false);
@@ -13,11 +13,11 @@ export function useFullScreen() {
 
         handleFullScreenChange();
 
-        document.addEventListener("fullscreenchange", handleFullScreenChange);
+        document.addEventListener('fullscreenchange', handleFullScreenChange);
 
         return () => {
             document.removeEventListener(
-                "fullscreenchange",
+                'fullscreenchange',
                 handleFullScreenChange,
             );
         };

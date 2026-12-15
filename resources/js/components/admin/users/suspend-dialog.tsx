@@ -1,5 +1,5 @@
-import InputError from "@/components/app/input-error";
-import { Button } from "@/components/ui/button";
+import InputError from '@/components/app/input-error';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -7,17 +7,17 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { SuspendForm, UserDetails } from "@/types/auth";
-import { Clock } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { router } from "@inertiajs/react";
-import { suspend } from "@/routes/admin/users";
-import { toast } from "sonner";
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { SuspendForm, UserDetails } from '@/types/auth';
+import { Clock } from 'lucide-react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { router } from '@inertiajs/react';
+import { suspend } from '@/routes/admin/users';
+import { toast } from 'sonner';
 
 interface SuspendDialogProps {
     user: UserDetails;
@@ -39,7 +39,7 @@ export default function SuspendDialog({
 
     const defaultValues: SuspendForm = {
         suspended_until: minDateTime,
-        suspension_reason: "",
+        suspension_reason: '',
     };
 
     const {
@@ -66,7 +66,7 @@ export default function SuspendDialog({
             },
             onError: (errors) => {
                 const firstError = Object.values(errors)[0];
-                toast.error(firstError || "Error al suspender usuario.");
+                toast.error(firstError || 'Error al suspender usuario.');
             },
             onFinish: () => setDisabled(false),
         });
@@ -104,8 +104,8 @@ export default function SuspendDialog({
                                 type="datetime-local"
                                 min={minDateTime}
                                 className="h-9 text-xs"
-                                {...register("suspended_until", {
-                                    required: "La fecha es requerida",
+                                {...register('suspended_until', {
+                                    required: 'La fecha es requerida',
                                 })}
                             />
 
@@ -126,7 +126,7 @@ export default function SuspendDialog({
                                 id={`suspendReason-${user.id}`}
                                 placeholder="Ej. Comportamiento indebido, orden reiterada no pagada..."
                                 rows={3}
-                                {...register("suspension_reason")}
+                                {...register('suspension_reason')}
                                 className="text-xs"
                             />
                         </div>

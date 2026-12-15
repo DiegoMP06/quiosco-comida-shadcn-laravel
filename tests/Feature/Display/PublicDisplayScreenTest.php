@@ -81,8 +81,8 @@ test('public display screen strictly masks client email and omits sensitive data
             ->component('display/screen')
             ->has('orders', 1, fn (Assert $item) => $item
                 ->where('id', $order->id)
-                ->where('display_name', 'Eduardo Perez')
-                ->where('masked_email', 'e****@example.com')
+                ->where('user.name', 'Eduardo Perez')
+                ->where('user.email', 'e****@example.com')
                 ->where('code', null)
                 ->where('status', OrderStatusesEnum::Ready->value)
                 ->etc()
@@ -113,8 +113,8 @@ test('public display screen displays code and null email for guest orders', func
             ->has('orders', 1, fn (Assert $item) => $item
                 ->where('id', $guestOrder->id)
                 ->where('code', 'XYZ987')
-                ->where('display_name', null)
-                ->where('masked_email', null)
+                ->where('customer_name', 'Invitado Especial')
+                ->where('user', null)
                 ->etc()
             )
         );

@@ -42,7 +42,7 @@ export default function ProductItem({
     },
 }: ProductItemProps) {
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-    const availableVariants = variants.filter((variant) => variant.available);
+    const availableVariants = variants?.filter((variant) => variant.available);
 
     return (
         <Item variant="outline">
@@ -66,24 +66,29 @@ export default function ProductItem({
 
                 <p className="mt-2 font-bold text-muted-foreground">
                     Categoría:{' '}
-                    <span className="font-normal">{category.name}</span>
+                    <span className="font-normal">{category?.name}</span>
                 </p>
 
                 <div className="grid grid-cols-1 gap-2">
-                    {availableVariants.map(({ id: variantId, name, price }) => (
-                        <p key={variantId} className="flex items-center gap-2">
-                            {with_variants && <span>{name}:</span>}
-
-                            <span
-                                className={cn(
-                                    'font-black text-primary',
-                                    with_variants ? 'text-xl' : 'text-3xl',
-                                )}
+                    {availableVariants?.map(
+                        ({ id: variantId, name, price }) => (
+                            <p
+                                key={variantId}
+                                className="flex items-center gap-2"
                             >
-                                {formatMoney(price)}
-                            </span>
-                        </p>
-                    ))}
+                                {with_variants && <span>{name}:</span>}
+
+                                <span
+                                    className={cn(
+                                        'font-black text-primary',
+                                        with_variants ? 'text-xl' : 'text-3xl',
+                                    )}
+                                >
+                                    {formatMoney(price)}
+                                </span>
+                            </p>
+                        ),
+                    )}
                 </div>
             </ItemContent>
 

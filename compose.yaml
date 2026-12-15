@@ -1,0 +1,91 @@
+name: quiosco-dev
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/dev/Dockerfile
+        restart: unless-stopped
+        working_dir: /var/www/html
+        ports:
+            - '8000:8000'
+            - '5173:5173'
+            - '8080:8080'
+        environment:
+            APP_ENV: local
+            APP_DEBUG: 'true'
+            DB_CONNECTION: pgsql
+            DB_HOST: db
+            DB_PORT: 5432
+            DB_DATABASE: ${DB_DATABASE:-quiosco_dev}
+            DB_USERNAME: ${DB_USERNAME:-quiosco}
+            DB_PASSWORD: ${DB_PASSWORD:-secret}
+            BROADCAST_CONNECTION: reverb
+            REVERB_HOST: 0.0.0.0
+            REVERB_PORT: 8080
+            REVERB_SCHEME: http
+            VITE_REVERB_HOST: localhost
+            VITE_REVERB_PORT: 8080
+            VITE_REVERB_SCHEME: http
+            MAIL_MAILER: smtp
+            MAIL_HOST: mailpit
+            MAIL_PORT: 1025
+        volumes:
+            - .:/var/www/html
+            - dev_vendor:/var/www/html/vendor
+            - dev_node_modules:/var/www/html/node_modules
+        command: >
+            sh -c "
+            [ -f vendor/autoload.php ] || composer install --no-interaction;
+            [ -d node_modules/.pnpm ] || pnpm install --frozen-lockfile;
+            php artisan migrate --force;
+            composer dev
+            "
+        depends_on:
+            db:
+                condition: service_healthy
+            mailpit:
+                condition: service_started
+        networks:
+            - dev_net
+
+    db:
+        image: postgres:16-alpine
+        restart: unless-stopped
+        ports:
+            - '5432:5432'
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:-quiosco_dev}
+            POSTGRES_USER: ${DB_USERNAME:-quiosco}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+        volumes:
+            - dev_db_data:/var/lib/postgresql/data
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+        networks:
+            - dev_net
+
+    mailpit:
+        image: axllent/mailpit:latest
+        restart: unless-stopped
+        ports:
+            - '1025:1025'
+            - '8025:8025'
+        networks:
+            - dev_net
+
+volumes:
+    dev_db_data:
+    dev_vendor:
+    dev_node_modules:
+
+networks:
+    dev_net:
+        driver: bridge

@@ -91,3 +91,16 @@ test('clients cannot update order status', function () {
     expect(fn () => $action->handle($order, OrderStatusesEnum::Preparing, $client))
         ->toThrow(ValidationException::class);
 });
+
+test('delivery order accepts custom delivery_time when transitioning to preparing and defaults to 35 if null', function () {
+    $employee = User::factory()->employee()->create();
+    $action = app(UpdateOrderStatusAction::class);
+
+    $orderWithCustomTime = Order::factory()->delivery()->pending()->create(['delivery_time' => null]);
+    $updatedCustom = $action->handle($orderWithCustomTime, OrderStatusesEnum::Preparing, $employee, 50);
+    expect($updatedCustom->delivery_time)->toBe(50);
+
+    $orderWithoutTime = Order::factory()->delivery()->pending()->create(['delivery_time' => null]);
+    $updatedDefault = $action->handle($orderWithoutTime, OrderStatusesEnum::Preparing, $employee);
+    expect($updatedDefault->delivery_time)->toBe(35);
+});

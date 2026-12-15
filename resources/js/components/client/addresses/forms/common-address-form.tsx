@@ -1,11 +1,11 @@
-import { AddressMap } from "@/components/app/address-map";
-import InputContainer from "@/components/app/input-container";
-import InputError from "@/components/app/input-error";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { DraftUserAddress } from "@/types/client/addresses";
-import { useFormContext, useFormState, useWatch } from "react-hook-form";
+import { AddressMap } from '@/components/app/address-map';
+import InputContainer from '@/components/app/input-container';
+import InputError from '@/components/app/input-error';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { DraftUserAddress } from '@/types/client/addresses';
+import { useFormContext, useFormState, useWatch } from 'react-hook-form';
 
 export default function CommonAddressForm() {
     const { control, register, setValue } = useFormContext<DraftUserAddress>();
@@ -14,8 +14,8 @@ export default function CommonAddressForm() {
     const { lat: currentLat = 0, lng: currentLng = 0 } = useWatch({ control });
 
     const handleLocationChange = (lat: number, lng: number) => {
-        setValue("lat", lat, { shouldValidate: true });
-        setValue("lng", lng, { shouldValidate: true });
+        setValue('lat', lat, { shouldValidate: true });
+        setValue('lng', lng, { shouldValidate: true });
     };
 
     return (
@@ -25,8 +25,8 @@ export default function CommonAddressForm() {
                 <Input
                     id="name"
                     placeholder="Ej. Casa, Trabajo, Depa 302"
-                    {...register("name", {
-                        required: "El nombre es obligatorio",
+                    {...register('name', {
+                        required: 'El nombre es obligatorio',
                     })}
                 />
 
@@ -39,8 +39,8 @@ export default function CommonAddressForm() {
                     <Input
                         id="street"
                         placeholder="Nombre de la calle o avenida"
-                        {...register("street", {
-                            required: "La calle es obligatoria",
+                        {...register('street', {
+                            required: 'La calle es obligatoria',
                         })}
                     />
 
@@ -52,7 +52,7 @@ export default function CommonAddressForm() {
                     <Input
                         id="number"
                         placeholder="Ej. 123-B"
-                        {...register("number")}
+                        {...register('number')}
                     />
                 </InputContainer>
             </div>
@@ -63,8 +63,8 @@ export default function CommonAddressForm() {
                     <Input
                         id="colony"
                         placeholder="Colonia o fraccionamiento"
-                        {...register("colony", {
-                            required: "La colonia es obligatoria",
+                        {...register('colony', {
+                            required: 'La colonia es obligatoria',
                         })}
                     />
 
@@ -76,8 +76,8 @@ export default function CommonAddressForm() {
                     <Input
                         id="city"
                         placeholder="Ciudad"
-                        {...register("city", {
-                            required: "La ciudad es obligatoria",
+                        {...register('city', {
+                            required: 'La ciudad es obligatoria',
                         })}
                     />
 
@@ -86,7 +86,7 @@ export default function CommonAddressForm() {
 
                 <InputContainer>
                     <Label htmlFor="zip">Código Postal</Label>
-                    <Input id="zip" placeholder="C.P." {...register("zip")} />
+                    <Input id="zip" placeholder="C.P." {...register('zip')} />
                 </InputContainer>
             </div>
 
@@ -96,7 +96,7 @@ export default function CommonAddressForm() {
                     id="description"
                     placeholder="Ej. Fachada blanca con portón negro, timbre derecho."
                     rows={2}
-                    {...register("description")}
+                    {...register('description')}
                 />
             </InputContainer>
 

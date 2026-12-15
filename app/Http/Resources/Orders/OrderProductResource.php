@@ -15,11 +15,11 @@ class OrderProductResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "quantity" => $this->quantity,
-            "unit_price" => $this->unit_price,
-            "subtotal" => $this->quantity * $this->unit_price,
-            "created_at" => $this->created_at?->toIso8601String(),
-            "updated_at" => $this->updated_at?->toIso8601String(),
+            'quantity' => $this->quantity,
+            'unit_price' => $this->unit_price,
+            'subtotal' => $this->quantity * $this->unit_price,
+            'created_at' => $this->created_at?->toIso8601String(),
+            'updated_at' => $this->updated_at?->toIso8601String(),
         ];
     }
 }

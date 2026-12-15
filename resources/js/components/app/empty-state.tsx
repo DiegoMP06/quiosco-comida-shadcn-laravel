@@ -21,7 +21,7 @@ export default function EmptyState({
     return (
         <div
             className={cn(
-                'flex animate-in flex-col items-center justify-center rounded-lg border border-dashed border-border p-8 text-center fade-in-50 my-20',
+                'my-20 flex animate-in flex-col items-center justify-center rounded-lg border border-dashed border-border p-8 text-center fade-in-50',
                 className,
             )}
             {...props}

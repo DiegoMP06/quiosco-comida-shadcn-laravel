@@ -1,9 +1,9 @@
-import OrderConfirmCode from "@/components/client/order-confirm/order-confirm-code";
-import OrderConfirmContainer from "@/components/client/order-confirm/order-confirm-container";
-import OrderConfirmFooter from "@/components/client/order-confirm/order-confirm-footer";
-import OrderConfirmHeader from "@/components/client/order-confirm/order-confirm-header";
-import { Order } from "@/types/orders/orders";
-import { Head } from "@inertiajs/react";
+import OrderConfirmCode from '@/components/client/order-confirm/order-confirm-code';
+import OrderConfirmContainer from '@/components/client/order-confirm/order-confirm-container';
+import OrderConfirmFooter from '@/components/client/order-confirm/order-confirm-footer';
+import OrderConfirmHeader from '@/components/client/order-confirm/order-confirm-header';
+import { Order } from '@/types/orders/orders';
+import { Head } from '@inertiajs/react';
 
 type OrderConfirmationProps = {
     order: Order;
@@ -16,7 +16,7 @@ export default function OrderConfirmation({ order }: OrderConfirmationProps) {
                 title={
                     order.code
                         ? `Pedido ${order.code} Confirmado`
-                        : "Pedido Confirmado"
+                        : 'Pedido Confirmado'
                 }
             />
 

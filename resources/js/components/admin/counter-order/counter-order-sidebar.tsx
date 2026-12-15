@@ -1,10 +1,10 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import SetClient from "./set-client";
-import SidebarHeader from "./sidebar-header";
-import OrderSummary from "./order-summary";
-import { useCartHydrated } from "@/hooks/use-cart-hydrated";
-import SidebarFooter from "./sidebar-footer";
+import { Card, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import SetClient from './set-client';
+import SidebarHeader from './sidebar-header';
+import OrderSummary from './order-summary';
+import { useCartHydrated } from '@/hooks/use-cart-hydrated';
+import SidebarFooter from './sidebar-footer';
 
 export default function CounterOrderSidebar() {
     const hydrated = useCartHydrated();

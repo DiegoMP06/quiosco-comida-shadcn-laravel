@@ -1,16 +1,16 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { login } from "@/routes";
-import { edit } from "@/routes/profile";
-import userAddresses from "@/routes/user-addresses";
-import { useCartStore } from "@/stores/cart";
-import { Auth } from "@/types";
-import { UserAddress } from "@/types/client/addresses";
-import { Link, usePage } from "@inertiajs/react";
-import { AlertCircle, MapPin, Store, Truck } from "lucide-react";
-import GuestNameForm from "./forms/guest-name-form";
-import { useEffect } from "react";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { login } from '@/routes';
+import { edit } from '@/routes/profile';
+import userAddresses from '@/routes/user-addresses';
+import { useCartStore } from '@/stores/cart';
+import { Auth } from '@/types';
+import { UserAddress } from '@/types/client/addresses';
+import { Link, usePage } from '@inertiajs/react';
+import { AlertCircle, MapPin, Store, Truck } from 'lucide-react';
+import GuestNameForm from './forms/guest-name-form';
+import { useEffect } from 'react';
 
 type CheckoutAddressProps = {
     addresses: UserAddress[];
@@ -48,8 +48,8 @@ export default function CheckoutAddress({ addresses }: CheckoutAddressProps) {
                             onClick={() => setHomeDelivery(false)}
                             className={`flex cursor-pointer flex-col items-center justify-between rounded-lg border-2 p-4 text-left transition-all hover:bg-muted/40 ${
                                 !homeDelivery
-                                    ? "border-primary bg-primary/5"
-                                    : "border-muted"
+                                    ? 'border-primary bg-primary/5'
+                                    : 'border-muted'
                             }`}
                         >
                             <Store className="mb-2 size-8 text-primary" />
@@ -66,8 +66,8 @@ export default function CheckoutAddress({ addresses }: CheckoutAddressProps) {
                             onClick={() => setHomeDelivery(true)}
                             className={`flex cursor-pointer flex-col items-center justify-between rounded-lg border-2 p-4 text-left transition-all hover:bg-muted/40 ${
                                 homeDelivery
-                                    ? "border-primary bg-primary/5"
-                                    : "border-muted"
+                                    ? 'border-primary bg-primary/5'
+                                    : 'border-muted'
                             }`}
                         >
                             <Truck className="mb-2 size-8 text-primary" />
@@ -97,13 +97,13 @@ export default function CheckoutAddress({ addresses }: CheckoutAddressProps) {
                         <div className="flex items-start gap-2.5 rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs text-muted-foreground">
                             <AlertCircle className="mt-0.5 size-4 shrink-0 text-primary" />
                             <span>
-                                ¿Deseas entrega a domicilio?{" "}
+                                ¿Deseas entrega a domicilio?{' '}
                                 <Link
                                     href={login()}
                                     className="font-bold text-primary underline underline-offset-2"
                                 >
                                     Inicia sesión
-                                </Link>{" "}
+                                </Link>{' '}
                                 o regístrate para solicitar pedidos a domicilio.
                             </span>
                         </div>
@@ -175,8 +175,8 @@ export default function CheckoutAddress({ addresses }: CheckoutAddressProps) {
                                             key={addr.id}
                                             className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-all ${
                                                 address === addr.id
-                                                    ? "border-primary bg-primary/5"
-                                                    : "hover:bg-muted/40"
+                                                    ? 'border-primary bg-primary/5'
+                                                    : 'hover:bg-muted/40'
                                             }`}
                                         >
                                             <input
@@ -193,7 +193,7 @@ export default function CheckoutAddress({ addresses }: CheckoutAddressProps) {
                                                     {addr.name}
                                                 </p>
                                                 <p className="text-muted-foreground">
-                                                    {addr.street} {addr.number},{" "}
+                                                    {addr.street} {addr.number},{' '}
                                                     {addr.colony}, {addr.city}
                                                 </p>
                                             </div>

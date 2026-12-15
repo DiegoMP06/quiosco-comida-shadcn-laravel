@@ -1,11 +1,11 @@
-import KioskFilters from "@/components/kiosk/kiosk-filters";
-import KioskHeader from "@/components/kiosk/kiosk-header";
-import KioskItem from "@/components/kiosk/kiosk-item";
-import KioskSidebar from "@/components/kiosk/kiosk-sidebar";
-import { ProductCategory } from "@/types/products/categories";
-import { Product } from "@/types/products/products";
-import { Head } from "@inertiajs/react";
-import { UtensilsCrossed } from "lucide-react";
+import KioskFilters from '@/components/kiosk/kiosk-filters';
+import KioskHeader from '@/components/kiosk/kiosk-header';
+import KioskItem from '@/components/kiosk/kiosk-item';
+import KioskSidebar from '@/components/kiosk/kiosk-sidebar';
+import { ProductCategory } from '@/types/products/categories';
+import { Product } from '@/types/products/products';
+import { Head } from '@inertiajs/react';
+import { UtensilsCrossed } from 'lucide-react';
 
 export type KioskFilters = {
     search?: string;
@@ -31,7 +31,7 @@ export default function KioskPage({
 
             <KioskFilters categories={categories} filters={filters} />
 
-            <main className="max-w-7xl mx-auto space-y-6 px-4 my-6">
+            <main className="mx-auto my-6 max-w-7xl space-y-6 px-4">
                 {products.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
                         <UtensilsCrossed className="mb-3 size-12 stroke-[1.5]" />

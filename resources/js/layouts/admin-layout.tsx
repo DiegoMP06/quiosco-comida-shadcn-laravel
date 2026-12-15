@@ -1,11 +1,11 @@
-import AppLayoutTemplate from "@/layouts/app/app-sidebar-layout";
-import { admin } from "@/routes";
-import { delivery, history, counter } from "@/routes/admin";
-import users from "@/routes/admin/users";
-import categories from "@/routes/product-categories";
-import products from "@/routes/products";
-import type { Auth, BreadcrumbItem, NavItem } from "@/types";
-import { usePage } from "@inertiajs/react";
+import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
+import { admin } from '@/routes';
+import { delivery, history, counter } from '@/routes/admin';
+import users from '@/routes/admin/users';
+import categories from '@/routes/product-categories';
+import products from '@/routes/products';
+import type { Auth, BreadcrumbItem, NavItem } from '@/types';
+import { usePage } from '@inertiajs/react';
 import {
     ChefHat,
     History,
@@ -14,27 +14,27 @@ import {
     Truck,
     Users,
     Utensils,
-} from "lucide-react";
-import type React from "react";
+} from 'lucide-react';
+import type React from 'react';
 
 const defaultNavItems = [
     {
-        title: "Tablero",
+        title: 'Tablero',
         href: admin(),
         icon: LayoutDashboard,
     },
     {
-        title: "Mostrador",
+        title: 'Mostrador',
         href: counter(),
         icon: Store,
     },
     {
-        title: "Delivery",
+        title: 'Delivery',
         href: delivery(),
         icon: Truck,
     },
     {
-        title: "Historial",
+        title: 'Historial',
         href: history(),
         icon: History,
     },
@@ -42,17 +42,17 @@ const defaultNavItems = [
 
 const adminNavItems = [
     {
-        title: "Categorías",
+        title: 'Categorías',
         href: categories.index(),
         icon: Utensils,
     },
     {
-        title: "Productos",
+        title: 'Productos',
         href: products.index(),
         icon: ChefHat,
     },
     {
-        title: "Usuarios",
+        title: 'Usuarios',
         href: users.index(),
         icon: Users,
     },

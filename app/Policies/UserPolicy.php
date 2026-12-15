@@ -63,4 +63,12 @@ class UserPolicy
     {
         return $user->isAdmin();
     }
+
+    /**
+     * Determine whether the user can change the role of the target user.
+     */
+    public function updateRole(User $user, User $target): bool
+    {
+        return $user->isAdmin() && $user->id !== $target->id && ! $target->isAdmin();
+    }
 }

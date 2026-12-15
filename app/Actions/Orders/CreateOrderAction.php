@@ -61,9 +61,9 @@ class CreateOrderAction
 
     private function ensureActorIsActive(?User $actor): void
     {
-        if ($actor && !$actor->isActive()) {
+        if ($actor && ! $actor->isActive()) {
             throw ValidationException::withMessages([
-                "user" => "Tu cuenta se encuentra bloqueada o suspendida.",
+                'user' => 'Tu cuenta se encuentra bloqueada o suspendida.',
             ]);
         }
     }
@@ -92,51 +92,46 @@ class CreateOrderAction
         ?User $actor,
         ?int $userAddressId,
     ): array {
-        if (!$actor) {
+        if (! $actor) {
             throw ValidationException::withMessages([
-                "home_delivery" =>
-                    "Las órdenes con entrega a domicilio requieren una cuenta registrada.",
+                'home_delivery' => 'Las órdenes con entrega a domicilio requieren una cuenta registrada.',
             ]);
         }
 
         if ($actor->isAdmin() || $actor->isEmployee()) {
             throw ValidationException::withMessages([
-                "home_delivery" =>
-                    "Las órdenes de mostrador son exclusivamente para consumo en local.",
+                'home_delivery' => 'Las órdenes de mostrador son exclusivamente para consumo en local.',
             ]);
         }
 
         if (empty($actor->phone)) {
             throw ValidationException::withMessages([
-                "phone" =>
-                    "Debes registrar un número de teléfono en tu perfil para solicitar pedidos a domicilio.",
+                'phone' => 'Debes registrar un número de teléfono en tu perfil para solicitar pedidos a domicilio.',
             ]);
         }
 
-        if (!$userAddressId) {
+        if (! $userAddressId) {
             throw ValidationException::withMessages([
-                "user_address_id" =>
-                    "Debes seleccionar una dirección de entrega válida.",
+                'user_address_id' => 'Debes seleccionar una dirección de entrega válida.',
             ]);
         }
 
-        $address = UserAddress::where("id", $userAddressId)
-            ->where("user_id", $actor->id)
+        $address = UserAddress::where('id', $userAddressId)
+            ->where('user_id', $actor->id)
             ->first();
 
-        if (!$address) {
+        if (! $address) {
             throw ValidationException::withMessages([
-                "user_address_id" =>
-                    "La dirección seleccionada no es válida o no te pertenece.",
+                'user_address_id' => 'La dirección seleccionada no es válida o no te pertenece.',
             ]);
         }
 
         return [
-            "user_id" => $actor->id,
-            "created_by" => null,
-            "code" => null,
-            "user_address_id" => $address->id,
-            "customer_name" => null,
+            'user_id' => $actor->id,
+            'created_by' => null,
+            'code' => null,
+            'user_address_id' => $address->id,
+            'customer_name' => null,
         ];
     }
 
@@ -149,15 +144,15 @@ class CreateOrderAction
         ?int $customerId,
     ): array {
         // 1. Invitado en quiosco
-        if (!$actor) {
+        if (! $actor) {
             return [
-                "user_id" => null,
-                "created_by" => null,
-                "code" => $this->generateCodeAction->handle(),
-                "user_address_id" => null,
-                "customer_name" => $this->requireCustomerName(
+                'user_id' => null,
+                'created_by' => null,
+                'code' => $this->generateCodeAction->handle(),
+                'user_address_id' => null,
+                'customer_name' => $this->requireCustomerName(
                     $customerName,
-                    "El nombre del cliente es obligatorio para pedidos de invitado.",
+                    'El nombre del cliente es obligatorio para pedidos de invitado.',
                 ),
             ];
         }
@@ -165,19 +160,18 @@ class CreateOrderAction
         // 2. Cliente autenticado en local
         if ($actor->isClient()) {
             return [
-                "user_id" => $actor->id,
-                "created_by" => null,
-                "code" => null,
-                "user_address_id" => null,
-                "customer_name" => null,
+                'user_id' => $actor->id,
+                'created_by' => null,
+                'code' => null,
+                'user_address_id' => null,
+                'customer_name' => null,
             ];
         }
 
         // Validación explícita para personal de mostrador
-        if (!($actor->isAdmin() || $actor->isEmployee())) {
+        if (! ($actor->isAdmin() || $actor->isEmployee())) {
             throw ValidationException::withMessages([
-                "user" =>
-                    "No tienes permisos para registrar órdenes de mostrador.",
+                'user' => 'No tienes permisos para registrar órdenes de mostrador.',
             ]);
         }
 
@@ -186,23 +180,23 @@ class CreateOrderAction
             $client = $this->findActiveClientById($customerId);
 
             return [
-                "user_id" => $client->id,
-                "created_by" => $actor->id,
-                "code" => null,
-                "user_address_id" => null,
-                "customer_name" => null,
+                'user_id' => $client->id,
+                'created_by' => $actor->id,
+                'code' => null,
+                'user_address_id' => null,
+                'customer_name' => null,
             ];
         }
 
         // 4. Mostrador (Admin o Empleado) sin cuenta de cliente
         return [
-            "user_id" => null,
-            "created_by" => $actor->id,
-            "code" => $this->generateCodeAction->handle(),
-            "user_address_id" => null,
-            "customer_name" => $this->requireCustomerName(
+            'user_id' => null,
+            'created_by' => $actor->id,
+            'code' => $this->generateCodeAction->handle(),
+            'user_address_id' => null,
+            'customer_name' => $this->requireCustomerName(
                 $customerName,
-                "El nombre del cliente es obligatorio para órdenes de mostrador sin cuenta.",
+                'El nombre del cliente es obligatorio para órdenes de mostrador sin cuenta.',
             ),
         ];
     }
@@ -213,9 +207,9 @@ class CreateOrderAction
     ): string {
         $trimmed = trim((string) $customerName);
 
-        if ($trimmed === "") {
+        if ($trimmed === '') {
             throw ValidationException::withMessages([
-                "customer_name" => $message,
+                'customer_name' => $message,
             ]);
         }
 
@@ -226,25 +220,23 @@ class CreateOrderAction
     {
         if ($id < 1) {
             throw ValidationException::withMessages([
-                "customer_id" => "El identificador del cliente no es válido.",
+                'customer_id' => 'El identificador del cliente no es válido.',
             ]);
         }
 
-        $client = User::where("id", $id)
-            ->where("role", RolesEnum::Client->value)
+        $client = User::where('id', $id)
+            ->where('role', RolesEnum::Client->value)
             ->first();
 
-        if (!$client) {
+        if (! $client) {
             throw ValidationException::withMessages([
-                "customer_id" =>
-                    "No se encontró ningún cliente registrado con ese ID.",
+                'customer_id' => 'No se encontró ningún cliente registrado con ese ID.',
             ]);
         }
 
-        if (!$client->isActive()) {
+        if (! $client->isActive()) {
             throw ValidationException::withMessages([
-                "customer_id" =>
-                    "La cuenta del cliente se encuentra inactiva o suspendida.",
+                'customer_id' => 'La cuenta del cliente se encuentra inactiva o suspendida.',
             ]);
         }
 
@@ -259,27 +251,25 @@ class CreateOrderAction
     {
         if (empty($items)) {
             throw ValidationException::withMessages([
-                "items" => "Debes incluir al menos un producto en la orden.",
+                'items' => 'Debes incluir al menos un producto en la orden.',
             ]);
         }
 
         $quantitiesByVariant = [];
 
         foreach ($items as $item) {
-            $variantId = (int) ($item["product_variant_id"] ?? 0);
-            $qty = (int) ($item["quantity"] ?? 0);
+            $variantId = (int) ($item['product_variant_id'] ?? 0);
+            $qty = (int) ($item['quantity'] ?? 0);
 
             if ($variantId < 1) {
                 throw ValidationException::withMessages([
-                    "items" =>
-                        "Uno de los productos seleccionados no es válido.",
+                    'items' => 'Uno de los productos seleccionados no es válido.',
                 ]);
             }
 
             if ($qty < 1) {
                 throw ValidationException::withMessages([
-                    "items" =>
-                        "La cantidad de cada producto debe ser mayor a cero.",
+                    'items' => 'La cantidad de cada producto debe ser mayor a cero.',
                 ]);
             }
 
@@ -287,10 +277,10 @@ class CreateOrderAction
                 ($quantitiesByVariant[$variantId] ?? 0) + $qty;
         }
 
-        $variants = ProductVariant::with("product")
-            ->whereIn("id", array_keys($quantitiesByVariant))
+        $variants = ProductVariant::with('product')
+            ->whereIn('id', array_keys($quantitiesByVariant))
             ->get()
-            ->keyBy("id");
+            ->keyBy('id');
 
         $totalCents = 0;
         $preparedItems = [];
@@ -298,17 +288,17 @@ class CreateOrderAction
         foreach ($quantitiesByVariant as $variantId => $qty) {
             $variant = $variants->get($variantId);
 
-            if (!$variant) {
+            if (! $variant) {
                 throw ValidationException::withMessages([
-                    "items" => "Uno de los productos seleccionados no existe.",
+                    'items' => 'Uno de los productos seleccionados no existe.',
                 ]);
             }
 
-            if (!$variant->available || !$variant->product?->available) {
-                $productName = $variant->product?->name ?? "Producto";
+            if (! $variant->available || ! $variant->product?->available) {
+                $productName = $variant->product?->name ?? 'Producto';
 
                 throw ValidationException::withMessages([
-                    "items" => "El producto '{$productName} ({$variant->name})' no está disponible actualmente.",
+                    'items' => "El producto '{$productName} ({$variant->name})' no está disponible actualmente.",
                 ]);
             }
 
@@ -316,14 +306,14 @@ class CreateOrderAction
             $totalCents += $unitPrice * $qty;
 
             $preparedItems[$variant->id] = [
-                "quantity" => $qty,
-                "unit_price" => $unitPrice,
+                'quantity' => $qty,
+                'unit_price' => $unitPrice,
             ];
         }
 
         return [
-            "total_cents" => $totalCents,
-            "items" => $preparedItems,
+            'total_cents' => $totalCents,
+            'items' => $preparedItems,
         ];
     }
 
@@ -338,16 +328,16 @@ class CreateOrderAction
     ): Order {
         $order = Order::create([
             ...$context,
-            "total" => $preparedOrder["total_cents"],
-            "home_delivery" => $homeDelivery,
-            "delivery_time" => $homeDelivery
+            'total' => $preparedOrder['total_cents'],
+            'home_delivery' => $homeDelivery,
+            'delivery_time' => $homeDelivery
                 ? self::DEFAULT_DELIVERY_MINUTES
                 : null,
-            "status" => OrderStatusesEnum::Pending->value,
-            "completed_at" => null,
+            'status' => OrderStatusesEnum::Pending->value,
+            'completed_at' => null,
         ]);
 
-        $order->items()->attach($preparedOrder["items"]);
+        $order->items()->attach($preparedOrder['items']);
 
         return $order;
     }
@@ -355,16 +345,16 @@ class CreateOrderAction
     private function dispatchEvents(Order $order): void
     {
         if ($order->user_id) {
-            $order->loadMissing("user:id,name,email,phone");
+            $order->loadMissing('user:id,name,email,phone');
         }
 
         if ($order->user_address_id) {
-            $order->loadMissing("address");
+            $order->loadMissing('address');
         }
 
         OrderChanged::dispatch($order);
 
-        if (!$order->home_delivery) {
+        if (! $order->home_delivery) {
             OrderDisplayUpdated::dispatch($order);
         }
     }

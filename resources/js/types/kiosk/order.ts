@@ -1,11 +1,11 @@
-import { Product, ProductVariant } from "../products/products";
+import { Product, ProductVariant } from '../products/products';
 
-export type OrderItemVariant = Pick<ProductVariant, "id" | "name" | "price"> & {
+export type OrderItemVariant = Pick<ProductVariant, 'id' | 'name' | 'price'> & {
     quantity: number;
 };
 
-export type OrderItem = Pick<Product, "id" | "name" | "with_variants"> & {
-    image: Product["thumb_url"];
+export type OrderItem = Pick<Product, 'id' | 'name' | 'with_variants'> & {
+    image: Product['thumb_url'];
     variants: OrderItemVariant[];
 };
 

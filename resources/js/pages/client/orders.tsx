@@ -1,17 +1,14 @@
-import { EmptyState } from "@/components/app/empty-state";
-import OrderItem from "@/components/client/orders/order-item";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import Pagination from "@/components/dashboard/pagination";
-import { Button } from "@/components/ui/button";
-import { kiosk } from "@/routes";
-import { Order } from "@/types/orders/orders";
-import { Pagination as PaginationType } from "@/types/pagination";
-import { Head, Link } from "@inertiajs/react";
-import {
-    ShoppingBag,
-    UtensilsCrossed
-} from "lucide-react";
+import { EmptyState } from '@/components/app/empty-state';
+import OrderItem from '@/components/client/orders/order-item';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import Pagination from '@/components/dashboard/pagination';
+import { Button } from '@/components/ui/button';
+import { kiosk } from '@/routes';
+import { Order } from '@/types/orders/orders';
+import { Pagination as PaginationType } from '@/types/pagination';
+import { Head, Link } from '@inertiajs/react';
+import { ShoppingBag, UtensilsCrossed } from 'lucide-react';
 
 type OrdersPageProps = {
     orders: PaginationType<Order>;

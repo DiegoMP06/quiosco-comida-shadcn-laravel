@@ -1,11 +1,11 @@
-import AppLayoutTemplate from "@/layouts/app/app-sidebar-layout";
-import { kiosk } from "@/routes";
-import { orders } from "@/routes/client";
-import userAddresses from "@/routes/user-addresses";
-import type { Auth, BreadcrumbItem, NavItem } from "@/types";
-import { usePage } from "@inertiajs/react";
-import { MapPin, ShoppingBag, UtensilsCrossed } from "lucide-react";
-import type React from "react";
+import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
+import { kiosk } from '@/routes';
+import { orders } from '@/routes/client';
+import userAddresses from '@/routes/user-addresses';
+import type { Auth, BreadcrumbItem, NavItem } from '@/types';
+import { usePage } from '@inertiajs/react';
+import { MapPin, ShoppingBag, UtensilsCrossed } from 'lucide-react';
+import type React from 'react';
 
 export default function AppLayout({
     breadcrumbs = [],
@@ -19,17 +19,17 @@ export default function AppLayout({
     const mainNavItems: NavItem[] = auth?.user
         ? [
               {
-                  title: "Quiosco",
+                  title: 'Quiosco',
                   href: kiosk(),
                   icon: UtensilsCrossed,
               },
               {
-                  title: "Mis Pedidos",
+                  title: 'Mis Pedidos',
                   href: orders(),
                   icon: ShoppingBag,
               },
               {
-                  title: "Mis Direcciones",
+                  title: 'Mis Direcciones',
                   href: userAddresses.index(),
                   icon: MapPin,
               },

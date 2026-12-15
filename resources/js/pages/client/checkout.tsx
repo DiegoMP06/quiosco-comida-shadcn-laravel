@@ -1,10 +1,10 @@
-import CheckoutContainer from "@/components/client/checkout/checkout-container";
-import CheckoutHeader from "@/components/client/checkout/checkout-header";
-import EmptyCheckout from "@/components/client/checkout/empty-checkout";
-import { useCartHydrated } from "@/hooks/use-cart-hydrated";
-import { useCartStore } from "@/stores/cart";
-import { UserAddress } from "@/types/client/addresses";
-import { Head } from "@inertiajs/react";
+import CheckoutContainer from '@/components/client/checkout/checkout-container';
+import CheckoutHeader from '@/components/client/checkout/checkout-header';
+import EmptyCheckout from '@/components/client/checkout/empty-checkout';
+import { useCartHydrated } from '@/hooks/use-cart-hydrated';
+import { useCartStore } from '@/stores/cart';
+import { UserAddress } from '@/types/client/addresses';
+import { Head } from '@inertiajs/react';
 
 type CheckoutProps = {
     addresses: UserAddress[];

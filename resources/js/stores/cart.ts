@@ -1,7 +1,7 @@
-import { OrderItem, OrderItemVariant } from "@/types/kiosk/order";
-import { Product } from "@/types/products/products";
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { OrderItem, OrderItemVariant } from '@/types/kiosk/order';
+import { Product } from '@/types/products/products';
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 type CartState = {
     order: OrderItem[];
@@ -12,17 +12,17 @@ type CartState = {
     addToOrder: (item: OrderItem) => void;
     updateOrder: (item: OrderItem) => void;
     updateVariantQuantity: (
-        productId: Product["id"],
-        variantId: OrderItemVariant["id"],
+        productId: Product['id'],
+        variantId: OrderItemVariant['id'],
         quantity: number,
     ) => void;
     deleteVariantFromOrder: (
-        productId: Product["id"],
-        variantId: OrderItemVariant["id"],
+        productId: Product['id'],
+        variantId: OrderItemVariant['id'],
     ) => void;
-    deleteFromOrder: (id: Product["id"]) => void;
-    existsInOrder: (id: Product["id"]) => boolean;
-    getById: (id: Product["id"]) => OrderItem | undefined;
+    deleteFromOrder: (id: Product['id']) => void;
+    existsInOrder: (id: Product['id']) => boolean;
+    getById: (id: Product['id']) => OrderItem | undefined;
     clearCart: () => void;
     getTotalCount: () => number;
     getTotalCents: () => number;
@@ -38,7 +38,7 @@ export const useCartStore = create<CartState>()(
             order: [],
             homeDelivery: false,
             address: null,
-            customerName: "",
+            customerName: '',
             customerId: null,
             addToOrder: (item) => {
                 set((state) => ({
@@ -107,7 +107,7 @@ export const useCartStore = create<CartState>()(
                     order: [],
                     homeDelivery: false,
                     address: null,
-                    customerName: "",
+                    customerName: '',
                     customerId: null,
                 });
             },
@@ -161,7 +161,7 @@ export const useCartStore = create<CartState>()(
             },
         }),
         {
-            name: "quiosco-cart",
+            name: 'quiosco-cart',
         },
     ),
 );

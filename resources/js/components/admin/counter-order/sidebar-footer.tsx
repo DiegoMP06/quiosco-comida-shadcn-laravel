@@ -1,12 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { CardFooter } from "@/components/ui/card";
-import { useCartStore } from "@/stores/cart";
-import { StoreOrder } from "@/types/kiosk/order";
-import { Store } from "lucide-react";
-import React, { useMemo, useState } from "react";
-import { toast } from "sonner";
-import { router } from "@inertiajs/react";
-import counter from "@/routes/orders/counter";
+import { Button } from '@/components/ui/button';
+import { CardFooter } from '@/components/ui/card';
+import { useCartStore } from '@/stores/cart';
+import { StoreOrder } from '@/types/kiosk/order';
+import { Store } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { router } from '@inertiajs/react';
+import counter from '@/routes/orders/counter';
 
 export default function SidebarFooter() {
     const { customerId, order, customerName, clearCart } = useCartStore();
@@ -43,7 +43,7 @@ export default function SidebarFooter() {
         router.post(counter.store(), data, {
             onSuccess() {
                 clearCart();
-                toast.success("¡Orden de mostrador registrada con éxito!");
+                toast.success('¡Orden de mostrador registrada con éxito!');
             },
             onError(errors) {
                 Object.values(errors).forEach((e) => toast.error(e));
@@ -62,7 +62,7 @@ export default function SidebarFooter() {
                 onClick={handleSubmitOrder}
             >
                 <Store className="size-4" />
-                {loading ? "Procesando..." : "Crear Orden de Mostrador"}
+                {loading ? 'Procesando...' : 'Crear Orden de Mostrador'}
             </Button>
         </CardFooter>
     );

@@ -1,5 +1,5 @@
-import { router } from "@inertiajs/react";
-import { useCallback, useMemo } from "react";
+import { router } from '@inertiajs/react';
+import { useCallback, useMemo } from 'react';
 
 type FilterPrimitive = string | number | boolean | null | undefined;
 
@@ -37,7 +37,7 @@ export function useDashboardSearch<T extends { search?: string }>({
                     (entry): entry is [string, string | number | boolean] =>
                         entry[1] !== undefined &&
                         entry[1] !== null &&
-                        entry[1] !== "",
+                        entry[1] !== '',
                 ),
             );
 
@@ -70,7 +70,7 @@ export function useDashboardSearch<T extends { search?: string }>({
     const hasActiveFilters = useMemo(
         () =>
             Object.values(activeFilters).some(
-                (val) => val !== undefined && val !== null && val !== "",
+                (val) => val !== undefined && val !== null && val !== '',
             ),
         [activeFilters],
     );

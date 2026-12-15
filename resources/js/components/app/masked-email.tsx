@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
-import React from "react";
+import { cn } from '@/lib/utils';
+import React from 'react';
 
 interface MaskedEmailProps extends React.HTMLAttributes<HTMLSpanElement> {
     email: string | null | undefined;
@@ -17,7 +17,7 @@ export default function MaskedEmail({
     return (
         <span
             className={cn(
-                "font-mono text-sm tracking-tight text-muted-foreground",
+                'font-mono text-sm tracking-tight text-muted-foreground',
                 className,
             )}
             title={email}

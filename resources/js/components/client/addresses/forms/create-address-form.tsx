@@ -1,13 +1,13 @@
-import FormContainer from "@/components/app/form-container";
-import { Button } from "@/components/ui/button";
-import { DraftUserAddress } from "@/types/client/addresses";
-import { FormProvider, useForm } from "react-hook-form";
-import CommonAddressForm from "./common-address-form";
-import { router, usePage } from "@inertiajs/react";
-import userAddresses from "@/routes/user-addresses";
-import { useState } from "react";
-import { toast } from "sonner";
-import { Auth } from "@/types";
+import FormContainer from '@/components/app/form-container';
+import { Button } from '@/components/ui/button';
+import { DraftUserAddress } from '@/types/client/addresses';
+import { FormProvider, useForm } from 'react-hook-form';
+import CommonAddressForm from './common-address-form';
+import { router, usePage } from '@inertiajs/react';
+import userAddresses from '@/routes/user-addresses';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { Auth } from '@/types';
 
 export default function CreateAddressForm() {
     const { in_checkout } = usePage<{ auth: Auth; in_checkout: boolean }>()
@@ -15,13 +15,13 @@ export default function CreateAddressForm() {
 
     const [loading, setLoading] = useState(false);
     const defaultValues: DraftUserAddress = {
-        name: "",
-        city: "",
-        colony: "",
-        street: "",
-        number: "",
-        description: "",
-        zip: "",
+        name: '',
+        city: '',
+        colony: '',
+        street: '',
+        number: '',
+        description: '',
+        zip: '',
         lat: 19.2156,
         lng: -98.2404,
         in_checkout,
@@ -40,7 +40,7 @@ export default function CreateAddressForm() {
                 Object.values(errors).forEach((e) => toast.error(e));
             },
             onSuccess() {
-                toast.success("La Dirección se creo Correctamente");
+                toast.success('La Dirección se creo Correctamente');
             },
         });
     };

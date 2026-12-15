@@ -17,12 +17,12 @@ class ClientOrderController extends Controller
         $orders = $request
             ->user()
             ->orders()
-            ->with(["items", "address", "items.product"])
+            ->with(['items', 'address', 'items.product'])
             ->latest()
             ->paginate(10);
 
-        return Inertia::render("client/orders", [
-            "orders" => OrderResource::collection($orders),
+        return Inertia::render('client/orders', [
+            'orders' => OrderResource::collection($orders),
         ]);
     }
 }

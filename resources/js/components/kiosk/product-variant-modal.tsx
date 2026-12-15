@@ -1,19 +1,19 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { MAX_ORDER_ITEMS, MIN_ORDER_ITEMS } from "@/consts/cart";
-import { formatMoney } from "@/lib/money";
-import { useCartStore } from "@/stores/cart";
-import { OrderItemVariant } from "@/types/kiosk/order";
-import { Product, ProductVariant } from "@/types/products/products";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { MAX_ORDER_ITEMS, MIN_ORDER_ITEMS } from '@/consts/cart';
+import { formatMoney } from '@/lib/money';
+import { useCartStore } from '@/stores/cart';
+import { OrderItemVariant } from '@/types/kiosk/order';
+import { Product, ProductVariant } from '@/types/products/products';
+import { Minus, Plus, ShoppingBag } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 
 type ProductVariantModalProps = {
     product: Product;
@@ -33,12 +33,12 @@ export function ProductVariantModal({
     );
 
     const availableVariants = useMemo(
-        () => product.variants.filter((variant) => variant.available),
+        () => product.variants?.filter((variant) => variant.available),
         [product.variants],
     );
 
     const defaultVariant = useMemo(
-        () => availableVariants[0] ?? product.variants[0],
+        () => availableVariants?.[0] ?? product?.variants?.[0],
         [availableVariants, product.variants],
     );
 
@@ -60,7 +60,7 @@ export function ProductVariantModal({
         if (!open) return;
 
         const currentItem = useCartStore.getState().getById(product.id);
-        const variantInCart = availableVariants.find((variant) =>
+        const variantInCart = availableVariants?.find((variant) =>
             currentItem?.variants.some((v) => v.id === variant.id),
         );
         const initialVariant = variantInCart ?? defaultVariant;
@@ -164,13 +164,13 @@ export function ProductVariantModal({
                         </div>
                     )}
 
-                    {product.with_variants && availableVariants.length > 1 && (
+                    {product.with_variants && availableVariants!.length > 1 && (
                         <div className="space-y-2">
                             <Label className="text-sm font-semibold">
                                 Selecciona una opción:
                             </Label>
                             <div className="grid grid-cols-1 gap-2">
-                                {availableVariants.map((variant) => (
+                                {availableVariants?.map((variant) => (
                                     <button
                                         key={variant.id}
                                         type="button"
@@ -179,8 +179,8 @@ export function ProductVariantModal({
                                         }
                                         className={`flex items-center justify-between rounded-lg border p-3 text-left transition-all ${
                                             selectedVariant?.id === variant.id
-                                                ? "border-primary bg-primary/10 font-medium"
-                                                : "hover:bg-muted/50"
+                                                ? 'border-primary bg-primary/10 font-medium'
+                                                : 'hover:bg-muted/50'
                                         }`}
                                     >
                                         <span>{variant.name}</span>
@@ -249,7 +249,7 @@ export function ProductVariantModal({
                         disabled={!selectedVariant}
                     >
                         <ShoppingBag className="size-4" />
-                        {isEditing ? "Guardar Cambios" : "Agregar al pedido"}
+                        {isEditing ? 'Guardar Cambios' : 'Agregar al pedido'}
                     </Button>
                 </DialogFooter>
             </DialogContent>

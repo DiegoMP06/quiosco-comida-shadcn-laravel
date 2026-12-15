@@ -1,10 +1,10 @@
-import { formatMoney } from "@/lib/money";
-import { Product } from "@/types/products/products";
-import { ShoppingBag, UtensilsCrossed } from "lucide-react";
-import { Button } from "../ui/button";
-import { cn } from "@/lib/utils";
-import { ProductVariantModal } from "./product-variant-modal";
-import { useState } from "react";
+import { formatMoney } from '@/lib/money';
+import { Product } from '@/types/products/products';
+import { ShoppingBag, UtensilsCrossed } from 'lucide-react';
+import { Button } from '../ui/button';
+import { cn } from '@/lib/utils';
+import { ProductVariantModal } from './product-variant-modal';
+import { useState } from 'react';
 
 type KioskItemProps = {
     product: Product;
@@ -35,14 +35,14 @@ export default function KioskItem({ product }: KioskItemProps) {
                     )}
                 </div>
 
-                <div className="space-y-3 p-4 flex-1 flex flex-col justify-between">
+                <div className="flex flex-1 flex-col justify-between space-y-3 p-4">
                     <div>
                         <h3 className="line-clamp-2 text-lg leading-snug font-bold">
                             {product.name}
                         </h3>
 
-                        <div className="grid grid-cols-1 gap-0.5 mt-4">
-                            {product.variants.map(({ price, id, name }) => (
+                        <div className="mt-4 grid grid-cols-1 gap-0.5">
+                            {product.variants?.map(({ price, id, name }) => (
                                 <p key={id} className="flex items-center gap-2">
                                     {product.with_variants && (
                                         <span>{name}:</span>
@@ -50,10 +50,10 @@ export default function KioskItem({ product }: KioskItemProps) {
 
                                     <span
                                         className={cn(
-                                            "font-black text-primary",
+                                            'font-black text-primary',
                                             product.with_variants
-                                                ? "text-xl"
-                                                : "text-3xl",
+                                                ? 'text-xl'
+                                                : 'text-3xl',
                                         )}
                                     >
                                         {formatMoney(price)}
@@ -69,7 +69,7 @@ export default function KioskItem({ product }: KioskItemProps) {
                         onClick={() => setOpenModal(true)}
                     >
                         <ShoppingBag className="size-4" />
-                        {product.with_variants ? "Elegir opción" : "Agregar"}
+                        {product.with_variants ? 'Elegir opción' : 'Agregar'}
                     </Button>
                 </div>
             </div>

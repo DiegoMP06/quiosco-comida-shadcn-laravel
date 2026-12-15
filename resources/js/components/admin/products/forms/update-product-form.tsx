@@ -27,10 +27,11 @@ export default function UpdateProductForm({
         name: product.name,
         image: null,
         with_variants: product.with_variants,
-        variants: product.variants.map((variant): DraftProductVariant => ({
-            ...variant,
-            price: fromCents(variant.price),
-        })),
+        variants:
+            product.variants?.map((variant): DraftProductVariant => ({
+                ...variant,
+                price: fromCents(variant.price),
+            })) || [],
         product_category_id: product.product_category_id,
     };
 

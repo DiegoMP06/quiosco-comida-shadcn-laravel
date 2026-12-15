@@ -1,6 +1,6 @@
-import React from "react";
-import { Button } from "../ui/button";
-import { RotateCcw } from "lucide-react";
+import React from 'react';
+import { Button } from '../ui/button';
+import { RotateCcw } from 'lucide-react';
 
 type ResetFiltersProps = {
     handleResetFilters: () => void;
@@ -9,7 +9,7 @@ type ResetFiltersProps = {
 
 export default function ResetFilters({
     handleResetFilters,
-    label = "Limpiar filtros",
+    label = 'Limpiar filtros',
 }: ResetFiltersProps) {
     return (
         <Button

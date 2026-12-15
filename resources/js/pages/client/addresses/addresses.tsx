@@ -1,16 +1,16 @@
-import { EmptyState } from "@/components/app/empty-state";
-import AddressItem from "@/components/client/addresses/address-item";
-import Container from "@/components/dashboard/container";
-import Header from "@/components/dashboard/header";
-import { Button } from "@/components/ui/button";
-import { orders } from "@/routes/client";
+import { EmptyState } from '@/components/app/empty-state';
+import AddressItem from '@/components/client/addresses/address-item';
+import Container from '@/components/dashboard/container';
+import Header from '@/components/dashboard/header';
+import { Button } from '@/components/ui/button';
+import { orders } from '@/routes/client';
 import {
     default as routes,
     default as userAddresses,
-} from "@/routes/user-addresses";
-import { UserAddress } from "@/types/client/addresses";
-import { Head, Link } from "@inertiajs/react";
-import { MapPin, Plus } from "lucide-react";
+} from '@/routes/user-addresses';
+import { UserAddress } from '@/types/client/addresses';
+import { Head, Link } from '@inertiajs/react';
+import { MapPin, Plus } from 'lucide-react';
 
 type AddressesIndexProps = {
     addresses: UserAddress[];
@@ -44,7 +44,7 @@ export default function AddressesIndex({ addresses }: AddressesIndexProps) {
                     }
                 />
             ) : (
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 pt-10">
+                <div className="grid grid-cols-1 gap-6 pt-10 md:grid-cols-2 lg:grid-cols-3">
                     {addresses.map((address) => (
                         <AddressItem key={address.id} address={address} />
                     ))}
@@ -56,7 +56,7 @@ export default function AddressesIndex({ addresses }: AddressesIndexProps) {
 
 AddressesIndex.layout = {
     breadcrumbs: [
-        { title: "Mis Pedidos", href: orders() },
-        { title: "Direcciones", href: routes.index() },
+        { title: 'Mis Pedidos', href: orders() },
+        { title: 'Direcciones', href: routes.index() },
     ],
 };

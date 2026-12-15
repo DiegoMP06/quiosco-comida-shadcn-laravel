@@ -1,5 +1,5 @@
-import { ProductOrder } from "../orders/orders";
-import { ProductCategory } from "./categories";
+import { ProductOrder } from '../orders/orders';
+import { ProductCategory } from './categories';
 
 export type ProductVariant = {
     id: number;
@@ -23,14 +23,14 @@ export type Product = {
     variants?: ProductVariant[];
 };
 
-export type DraftProductVariant = Pick<ProductVariant, "name" | "price"> & {
+export type DraftProductVariant = Pick<ProductVariant, 'name' | 'price'> & {
     id?: number;
     available?: boolean;
 };
 
 export type DraftProduct = Pick<
     Product,
-    "name" | "with_variants" | "product_category_id"
+    'name' | 'with_variants' | 'product_category_id'
 > & {
     image: FileList | null;
     variants: DraftProductVariant[];

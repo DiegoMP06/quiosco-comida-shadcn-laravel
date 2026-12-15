@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { useFullScreen } from "@/hooks/use-full-screen";
-import { Maximize, Minimize } from "lucide-react";
+import { Button } from '@/components/ui/button';
+import { useFullScreen } from '@/hooks/use-full-screen';
+import { Maximize, Minimize } from 'lucide-react';
 
 export default function ToggleScreenButton() {
     const { isFullScreen, toggleFullScreen } = useFullScreen();

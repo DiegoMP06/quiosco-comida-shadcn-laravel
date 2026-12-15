@@ -1,11 +1,11 @@
-import ScreenContainer from "@/components/display/screen/screen-container";
-import ScreenFooter from "@/components/display/screen/screen-footer";
-import ScreenHeader from "@/components/display/screen/screen-header";
-import { useReverbConnection } from "@/hooks/use-reverb-connection";
-import echo from "@/lib/echo";
-import { Order } from "@/types/orders/orders";
-import { Head, router } from "@inertiajs/react";
-import { useCallback, useEffect } from "react";
+import ScreenContainer from '@/components/display/screen/screen-container';
+import ScreenFooter from '@/components/display/screen/screen-footer';
+import ScreenHeader from '@/components/display/screen/screen-header';
+import { useReverbConnection } from '@/hooks/use-reverb-connection';
+import echo from '@/lib/echo';
+import { Order } from '@/types/orders/orders';
+import { Head, router } from '@inertiajs/react';
+import { useCallback, useEffect } from 'react';
 
 type ScreenProps = {
     orders: Order[];
@@ -14,7 +14,7 @@ type ScreenProps = {
 export default function DisplayScreenPage({ orders }: ScreenProps) {
     const handleReconnect = useCallback(() => {
         router.reload({
-            only: ["orders"],
+            only: ['orders'],
         });
     }, []);
 
@@ -23,15 +23,15 @@ export default function DisplayScreenPage({ orders }: ScreenProps) {
     useEffect(() => {
         if (!echo) return;
 
-        const channel = echo.channel("orders.display");
+        const channel = echo.channel('orders.display');
 
-        channel.listen(".order.display.updated", () => {
+        channel.listen('.order.display.updated', () => {
             handleReconnect();
         });
 
         return () => {
-            channel.stopListening(".order.display.updated");
-            echo.leaveChannel("orders.display");
+            channel.stopListening('.order.display.updated');
+            echo.leaveChannel('orders.display');
         };
     }, [handleReconnect]);
 

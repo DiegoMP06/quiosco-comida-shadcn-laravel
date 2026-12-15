@@ -16,20 +16,20 @@ class StoreCounterOrderController extends Controller
         StoreCounterOrderRequest $request,
         CreateOrderAction $action,
     ): RedirectResponse {
-        $this->authorize("create", Order::class);
+        $this->authorize('create', Order::class);
 
-        $customerId = $request->integer("customer_id") ?: null;
+        $customerId = $request->integer('customer_id') ?: null;
 
         $action->handle(
             actor: $request->user(),
-            items: $request->validated("items", []),
+            items: $request->validated('items', []),
             homeDelivery: false,
             customerName: $customerId === null
-                ? $request->validated("customer_name")
+                ? $request->validated('customer_name')
                 : null,
             customerId: $customerId,
         );
 
-        return back()->with("message", "Orden creada exitosamente.");
+        return back()->with('message', 'Orden creada exitosamente.');
     }
 }

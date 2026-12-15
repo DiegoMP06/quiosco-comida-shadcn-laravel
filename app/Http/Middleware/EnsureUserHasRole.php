@@ -13,8 +13,11 @@ class EnsureUserHasRole
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, string ...$roles): Response
-    {
+    public function handle(
+        Request $request,
+        Closure $next,
+        string ...$roles,
+    ): Response {
         $user = $request->user();
 
         if (! $user) {
@@ -25,6 +28,10 @@ class EnsureUserHasRole
             return $next($request);
         }
 
-        abort(403, 'No tienes permiso para acceder a esta sección.');
+        if ($user->isAdmin() || $user->isEmployee()) {
+            return to_route('admin');
+        }
+
+        return to_route('dashboard');
     }
 }

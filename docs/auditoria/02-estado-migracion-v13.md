@@ -1,8 +1,11 @@
 # Reporte de Auditoría Técnica: Estado de la Migración a Laravel 13 y Nueva UI
 
-**Proyecto Objetivo:** `quiosco-web` (`C:\Users\perez\OneDrive\Escritorio\Quiosco_Comida\quiosco-web`)  
-**Proyecto Base (v12):** `quiosco-comida` (`C:\Users\perez\OneDrive\Escritorio\Laravel_V12\quiosco-comida`)  
-**Fecha de Auditoría:** 19 de noviembre de 2026  
+> **Nota histórica:** Este reporte corresponde a la **auditoría inicial previa al plan de migración** (estado base ~35%-40%).  
+> **Estado actual:** ✅ **Migración completada al 100%.** Consulta [`README.md`](../../README.md) y [`docs/MIGRACION.md`](../MIGRACION.md) para la documentación vigente de `quiosco-web`.
+
+**Proyecto Objetivo:** `quiosco-web`  
+**Proyecto Base (v12):** `quiosco-comida` (referencia histórica)  
+**Fecha de Auditoría Inicial:** 19 de noviembre de 2026  
 **Auditor:** Arquitecto Senior de Migración (Auditoría de Solo Lectura)
 
 ---

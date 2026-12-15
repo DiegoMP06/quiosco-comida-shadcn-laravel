@@ -19,31 +19,31 @@ class StoreOrderController extends Controller
         $actor = $request->user();
 
         abort_if(
-            $actor !== null && !$actor->isClient(),
+            $actor !== null && ! $actor->isClient(),
             403,
-            "El personal debe registrar pedidos desde el panel de mostrador.",
+            'El personal debe registrar pedidos desde el panel de mostrador.',
         );
 
-        $homeDelivery = $request->boolean("home_delivery");
+        $homeDelivery = $request->boolean('home_delivery');
 
         $order = $action->handle(
             actor: $actor,
-            items: $request->validated("items", []),
+            items: $request->validated('items', []),
             homeDelivery: $homeDelivery,
             customerName: $actor?->isClient()
                 ? null
-                : $request->validated("customer_name"),
+                : $request->validated('customer_name'),
             userAddressId: $homeDelivery
-                ? ($request->integer("user_address_id") ?:
+                ? ($request->integer('user_address_id') ?:
                 null)
                 : null,
         );
 
         if ($this->isGuestOrder($order)) {
-            $request->session()->put("last_guest_order_id", $order->id);
+            $request->session()->put('last_guest_order_id', $order->id);
         }
 
-        return to_route("orders.confirmation", $order);
+        return to_route('orders.confirmation', $order);
     }
 
     private function isGuestOrder(Order $order): bool
