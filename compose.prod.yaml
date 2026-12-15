@@ -14,7 +14,7 @@ x-app: &app
   image: coffeeshop-app:latest
   pull_policy: never
   restart: unless-stopped
-  env_file: .env
+  env_file: ${ENV_FILE:-.env}
   volumes:
     - app_storage:/var/www/html/storage/app
   networks:
@@ -79,7 +79,15 @@ services:
 
   queue:
     <<: *app
-    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=80", "--max-time=3600"]
+    command:
+      [
+        "php",
+        "artisan",
+        "queue:work",
+        "--tries=3",
+        "--timeout=80",
+        "--max-time=3600",
+      ]
     stop_signal: SIGTERM
     stop_grace_period: 90s
 

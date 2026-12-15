@@ -4,14 +4,14 @@
 FROM php:8.4-fpm-alpine AS base
 
 RUN apk add --no-cache \
-        libpq icu-libs libzip libpng libjpeg-turbo libwebp libavif freetype oniguruma \
-        jpegoptim optipng pngquant gifsicle \
+    libpq icu-libs libzip libpng libjpeg-turbo libwebp libavif freetype oniguruma \
+    jpegoptim optipng pngquant gifsicle \
     && apk add --no-cache --virtual .build-deps \
-        $PHPIZE_DEPS postgresql-dev icu-dev libzip-dev libpng-dev \
-        libjpeg-turbo-dev libwebp-dev libavif-dev freetype-dev oniguruma-dev \
+    $PHPIZE_DEPS postgresql-dev icu-dev libzip-dev libpng-dev \
+    libjpeg-turbo-dev libwebp-dev libavif-dev freetype-dev oniguruma-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-avif \
     && docker-php-ext-install -j"$(nproc)" \
-        pdo_pgsql zip bcmath exif intl mbstring gd pcntl opcache \
+    pdo_pgsql zip bcmath exif intl mbstring gd pcntl opcache \
     && apk del .build-deps
 
 WORKDIR /var/www/html
@@ -27,7 +27,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 
 COPY . .
 RUN mkdir -p bootstrap/cache storage/logs storage/app/public storage/app/private \
-        storage/framework/cache/data storage/framework/sessions storage/framework/views \
+    storage/framework/cache/data storage/framework/sessions storage/framework/views \
     && composer dump-autoload --no-dev --optimize
 
 # ---------- Compilación del frontend (Wayfinder necesita PHP) ----------
@@ -36,10 +36,11 @@ FROM base AS assets
 RUN apk add --no-cache libstdc++
 COPY --from=node:24-alpine /usr/local/bin/node /usr/local/bin/node
 COPY --from=node:24-alpine /usr/local/lib/node_modules /usr/local/lib/node_modules
-RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && npm install -g pnpm@10
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY --from=vendor /var/www/html ./
 
@@ -55,7 +56,7 @@ ENV VITE_APP_NAME=$VITE_APP_NAME \
     VITE_REVERB_PORT=$VITE_REVERB_PORT \
     VITE_REVERB_SCHEME=$VITE_REVERB_SCHEME
 
-RUN npm run build
+RUN pnpm run build
 
 # ---------- Aplicación (php-fpm, queue, scheduler, reverb) ----------
 FROM base AS app
