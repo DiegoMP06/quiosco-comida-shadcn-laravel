@@ -75,6 +75,6 @@ test('kiosk filters products by category id', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('client/kiosk')
             ->has('products', 1)
-            ->where('selectedCategoryId', $category1->id)
+            ->where('filters.category', $category1->id)
         );
 });

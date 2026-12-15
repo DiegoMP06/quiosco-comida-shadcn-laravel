@@ -29,7 +29,7 @@ test('guest can create local order with name and receives unique code', function
         ->and($order->total)->toBe(9000)
         ->and($order->status)->toBe(OrderStatusesEnum::Pending)
         ->and($order->items)->toHaveCount(1)
-        ->and($order->items->first()->unit_price)->toBe(4500);
+        ->and($order->items->first()->pivot->unit_price)->toBe(4500);
 });
 
 test('guest cannot create delivery order', function () {
@@ -114,7 +114,7 @@ test('counter order can be created by employee with customer account or without 
         actor: $employee,
         items: [['product_variant_id' => $variant->id, 'quantity' => 1]],
         homeDelivery: false,
-        customerEmail: $client->email,
+        customerId: $client->id,
     );
     expect($orderWithAccount->user_id)->toBe($client->id)
         ->and($orderWithAccount->created_by)->toBe($employee->id)
@@ -167,7 +167,7 @@ test('order freezes unit prices and rejects unavailable products', function () {
     $variant->update(['price' => 9999]);
 
     // La orden mantiene el precio congelado
-    expect($order->fresh()->items->first()->unit_price)->toBe(5000);
+    expect($order->fresh()->items->first()->pivot->unit_price)->toBe(5000);
 
     // Marcamos la variante como no disponible
     $variant->update(['available' => false]);

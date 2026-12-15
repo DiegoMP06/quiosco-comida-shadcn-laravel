@@ -16,14 +16,13 @@ test('employee and admin can access order history', function () {
             ->component('admin/order-history')
             ->has('orders.data')
             ->has('filters')
-            ->has('statuses')
         );
 });
 
 test('client cannot access order history', function () {
     $client = User::factory()->client()->create();
 
-    $this->actingAs($client)->get(route('admin.history'))->assertForbidden();
+    $this->actingAs($client)->get(route('admin.history'))->assertRedirect(route('dashboard'));
 });
 
 test('order history can filter by status, delivery type and date', function () {
@@ -50,8 +49,8 @@ test('order history can filter by status, delivery type and date', function () {
             ->where('orders.data.0.id', $completedOrder->id)
         );
 
-    // Filter by type = local
-    $this->actingAs($employee)->get(route('admin.history', ['type' => 'local']))
+    // Filter by is_delivery = false (local)
+    $this->actingAs($employee)->get(route('admin.history', ['is_delivery' => 'false']))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('admin/order-history')

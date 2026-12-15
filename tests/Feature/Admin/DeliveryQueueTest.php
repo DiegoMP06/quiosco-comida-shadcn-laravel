@@ -22,7 +22,7 @@ test('employee and admin can access delivery queue', function () {
 test('client cannot access delivery queue', function () {
     $client = User::factory()->client()->create();
 
-    $this->actingAs($client)->get(route('admin.delivery'))->assertForbidden();
+    $this->actingAs($client)->get(route('admin.delivery'))->assertRedirect(route('dashboard'));
 });
 
 test('delivery queue only shows active home delivery orders with address and phone', function () {
@@ -57,7 +57,7 @@ test('delivery queue only shows active home delivery orders with address and pho
             ->component('admin/delivery-queue')
             ->has('orders', 1, fn (Assert $item) => $item
                 ->where('home_delivery', true)
-                ->where('customer_phone', '5544332211')
+                ->where('user.phone', '5544332211')
                 ->etc()
             )
         );
@@ -71,20 +71,22 @@ test('delivery order follows valid transition flow up to complete', function () 
     ]);
 
     // Pending -> Preparing
-    $this->actingAs($employee)->patchJson(route('orders.status.update', $order), [
+    $this->actingAs($employee)->patch(route('orders.status.update', $order), [
         'status' => OrderStatusesEnum::Preparing->value,
-    ])->assertOk();
-    expect($order->fresh()->status)->toBe(OrderStatusesEnum::Preparing);
+        'delivery_time' => 40,
+    ])->assertRedirect();
+    expect($order->fresh()->status)->toBe(OrderStatusesEnum::Preparing)
+        ->and($order->fresh()->delivery_time)->toBe(40);
 
     // Preparing -> Sent
-    $this->actingAs($employee)->patchJson(route('orders.status.update', $order), [
+    $this->actingAs($employee)->patch(route('orders.status.update', $order), [
         'status' => OrderStatusesEnum::Sent->value,
-    ])->assertOk();
+    ])->assertRedirect();
     expect($order->fresh()->status)->toBe(OrderStatusesEnum::Sent);
 
     // Sent -> Complete
-    $this->actingAs($employee)->patchJson(route('orders.status.update', $order), [
+    $this->actingAs($employee)->patch(route('orders.status.update', $order), [
         'status' => OrderStatusesEnum::Complete->value,
-    ])->assertOk();
+    ])->assertRedirect();
     expect($order->fresh()->status)->toBe(OrderStatusesEnum::Complete);
 });

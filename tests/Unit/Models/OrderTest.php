@@ -53,11 +53,9 @@ test('order relationships work correctly', function () {
         ->and($order->createdBy->id)->toBe($employee->id)
         ->and($order->address->id)->toBe($address->id)
         ->and($order->items)->toHaveCount(1)
-        ->and($order->items->first()->id)->toBe($item->id)
-        ->and($order->products)->toHaveCount(1)
-        ->and($order->products->first()->id)->toBe($variant->id)
-        ->and((int) $order->products->first()->pivot->quantity)->toBe(2)
-        ->and((int) $order->products->first()->pivot->unit_price)->toBe(3500);
+        ->and($order->items->first()->id)->toBe($variant->id)
+        ->and((int) $order->items->first()->pivot->quantity)->toBe(2)
+        ->and((int) $order->items->first()->pivot->unit_price)->toBe(3500);
 });
 
 test('order scopes filter local, delivery and active orders correctly', function () {

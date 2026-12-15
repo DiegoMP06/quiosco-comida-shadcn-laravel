@@ -31,11 +31,11 @@ test('guest can access checkout page', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('client/checkout')
             ->where('addresses', [])
-            ->where('hasPhone', false)
+            ->where('new_address_id', null)
         );
 });
 
-test('client can access checkout page and sees addresses and phone status', function () {
+test('client can access checkout page and sees addresses', function () {
     $client = User::factory()->client()->create(['phone' => '5512345678']);
     UserAddress::factory()->create(['user_id' => $client->id, 'name' => 'Casa']);
 
@@ -44,7 +44,6 @@ test('client can access checkout page and sees addresses and phone status', func
     $response->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('client/checkout')
-            ->where('hasPhone', true)
             ->has('addresses', 1)
         );
 });

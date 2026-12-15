@@ -34,27 +34,16 @@ test('local order creation dispatches OrderChanged and OrderDisplayUpdated with 
         $payload = $event->broadcastWith();
 
         return $channels[0]->name === 'private-orders.admin'
-            && $payload['order_id'] === $order->id
-            && $payload['status'] === OrderStatusesEnum::Pending->value
-            && $payload['home_delivery'] === false;
+            && $payload['id'] === $order->id;
     });
 
-    // Verifica que se despachó en canal público con payload seguro
+    // Verifica que se despachó en canal público con payload seguro mínimo
     Event::assertDispatched(OrderDisplayUpdated::class, function (OrderDisplayUpdated $event) use ($order) {
         $channels = $event->broadcastOn();
         $payload = $event->broadcastWith();
 
         expect($channels[0]->name)->toBe('orders.display')
-            ->and($payload['id'])->toBe($order->id)
-            ->and($payload['status'])->toBe(OrderStatusesEnum::Pending->value)
-            ->and($payload['display_name'])->toBe('Daniel Mendoza')
-            ->and($payload['masked_email'])->toBe('d****@gmail.com')
-            ->and($payload['code'])->toBeNull()
-            // Verificaciones estrictas de privacidad
-            ->and($payload)->not->toHaveKey('email')
-            ->and($payload)->not->toHaveKey('phone')
-            ->and($payload)->not->toHaveKey('address')
-            ->and($payload)->not->toHaveKey('total')
+            ->and($payload)->toBe(['id' => $order->id])
             ->and(json_encode($payload))->not->toContain('daniel@gmail.com')
             ->and(json_encode($payload))->not->toContain('5512345678');
 
@@ -77,9 +66,7 @@ test('guest local order includes code and null email in display update payload',
     Event::assertDispatched(OrderDisplayUpdated::class, function (OrderDisplayUpdated $event) use ($order) {
         $payload = $event->broadcastWith();
 
-        expect($payload['display_name'])->toBeNull()
-            ->and($payload['masked_email'])->toBeNull()
-            ->and($payload['code'])->toBe($order->code);
+        expect($payload)->toBe(['id' => $order->id]);
 
         return true;
     });

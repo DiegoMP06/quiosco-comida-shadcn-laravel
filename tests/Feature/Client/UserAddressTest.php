@@ -20,7 +20,7 @@ test('client can view their addresses index', function () {
 
     $response->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('client/addresses/index')
+            ->component('client/addresses/addresses')
             ->has('addresses', 2)
         );
 });
@@ -75,7 +75,7 @@ test('client can view edit form for own address', function () {
 
     $response->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('client/addresses/edit')
+            ->component('client/addresses/edit-address')
             ->where('address.id', $address->id)
         );
 });

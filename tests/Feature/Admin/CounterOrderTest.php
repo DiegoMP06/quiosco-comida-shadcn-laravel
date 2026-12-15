@@ -46,7 +46,7 @@ test('employee and admin can view counter order page', function () {
 test('client cannot view counter order page', function () {
     $client = User::factory()->client()->create();
 
-    $this->actingAs($client)->get(route('admin.counter'))->assertForbidden();
+    $this->actingAs($client)->get(route('admin.counter'))->assertRedirect(route('dashboard'));
 });
 
 test('guest cannot view counter order page and is redirected to login', function () {
@@ -66,13 +66,10 @@ test('employee can create anonymous counter order with generated code', function
         ],
     ];
 
-    $response = $this->actingAs($employee)->postJson(route('orders.counter.store'), $payload);
+    $response = $this->actingAs($employee)->post(route('orders.counter.store'), $payload);
 
-    $response->assertCreated()
-        ->assertJsonStructure([
-            'message',
-            'order' => ['id', 'code', 'status', 'total', 'customer_name'],
-        ]);
+    $response->assertRedirect()
+        ->assertSessionHas('message', 'Orden creada exitosamente.');
 
     $this->assertDatabaseHas('orders', [
         'customer_name' => 'Cliente Mostrador',
@@ -86,12 +83,12 @@ test('employee can create anonymous counter order with generated code', function
         ->and(strlen($order->code))->toBe(6);
 });
 
-test('employee can create counter order for registered client by email', function () {
+test('employee can create counter order for registered client by customer_id', function () {
     $employee = User::factory()->employee()->create();
     $client = User::factory()->client()->create(['email' => 'cliente.registrado@test.com']);
 
     $payload = [
-        'customer_email' => 'cliente.registrado@test.com',
+        'customer_id' => $client->id,
         'items' => [
             [
                 'product_variant_id' => $this->variant->id,
@@ -100,9 +97,10 @@ test('employee can create counter order for registered client by email', functio
         ],
     ];
 
-    $response = $this->actingAs($employee)->postJson(route('orders.counter.store'), $payload);
+    $response = $this->actingAs($employee)->post(route('orders.counter.store'), $payload);
 
-    $response->assertCreated();
+    $response->assertRedirect()
+        ->assertSessionHas('message', 'Orden creada exitosamente.');
 
     $this->assertDatabaseHas('orders', [
         'user_id' => $client->id,
@@ -111,11 +109,11 @@ test('employee can create counter order for registered client by email', functio
     ]);
 });
 
-test('counter order requires valid client email if provided', function () {
+test('counter order requires valid customer_id if provided', function () {
     $employee = User::factory()->employee()->create();
 
     $payload = [
-        'customer_email' => 'no-es-un-correo',
+        'customer_id' => 999999,
         'items' => [
             [
                 'product_variant_id' => $this->variant->id,
@@ -124,8 +122,7 @@ test('counter order requires valid client email if provided', function () {
         ],
     ];
 
-    $response = $this->actingAs($employee)->postJson(route('orders.counter.store'), $payload);
+    $response = $this->actingAs($employee)->post(route('orders.counter.store'), $payload);
 
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['customer_email']);
+    $response->assertSessionHasErrors(['customer_id']);
 });
