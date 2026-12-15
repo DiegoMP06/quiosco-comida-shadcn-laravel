@@ -1,0 +1,7 @@
+[build]
+install = "composer install --no-dev --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction && pnpm install"
+build = "composer run-script post-update-cmd && pnpm run build"
+
+[deploy]
+start = "php -S 0.0.0.0:8080 -t public"
+after_deploy = "php artisan migrate --force"
