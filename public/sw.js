@@ -1,10 +1,12 @@
-const STATIC_CACHE = 'quiosco-static-v1';
+const STATIC_CACHE = 'quiosco-static-v2';
 const RUNTIME_CACHE = 'quiosco-runtime-v1';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 horas
-const OFFLINE_URL = '/offline.html';
+const OFFLINE_DELIVERY_URL = '/offline.html';
+const OFFLINE_GENERAL_URL = '/offline-general.html';
 
 const PRECACHE_URLS = [
-    OFFLINE_URL,
+    OFFLINE_DELIVERY_URL,
+    OFFLINE_GENERAL_URL,
     '/manifest.webmanifest',
     '/favicon.svg',
     '/apple-touch-icon.png',
@@ -106,7 +108,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Navegaciones HTML (Network-First con respaldo offline.html)
+    // Navegaciones HTML (Network-First con respaldo offline separado por ruta)
     if (request.mode === 'navigate') {
         event.respondWith(
             (async () => {
@@ -118,7 +120,14 @@ self.addEventListener('fetch', (event) => {
                     if (cachedPage) {
                         return cachedPage;
                     }
-                    const offlineFallback = await caches.match(OFFLINE_URL);
+
+                    const fallbackUrl = url.pathname.startsWith(
+                        '/admin/delivery',
+                    )
+                        ? OFFLINE_DELIVERY_URL
+                        : OFFLINE_GENERAL_URL;
+
+                    const offlineFallback = await caches.match(fallbackUrl);
                     return (
                         offlineFallback ||
                         new Response('Sin conexión', { status: 503 })

@@ -3,9 +3,10 @@ import { kiosk } from '@/routes';
 import { orders } from '@/routes/client';
 import userAddresses from '@/routes/user-addresses';
 import type { Auth, BreadcrumbItem, NavItem } from '@/types';
+import { syncOfflineAccessForRole } from '@/lib/pwa';
 import { usePage } from '@inertiajs/react';
 import { MapPin, ShoppingBag, UtensilsCrossed } from 'lucide-react';
-import type React from 'react';
+import React, { useEffect } from 'react';
 
 export default function AppLayout({
     breadcrumbs = [],
@@ -15,6 +16,10 @@ export default function AppLayout({
     children: React.ReactNode;
 }) {
     const { auth } = usePage<{ auth: Auth | null }>().props;
+
+    useEffect(() => {
+        syncOfflineAccessForRole(auth?.user?.role ?? null);
+    }, [auth?.user?.role]);
 
     const mainNavItems: NavItem[] = auth?.user
         ? [

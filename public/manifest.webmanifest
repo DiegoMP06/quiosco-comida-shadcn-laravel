@@ -22,5 +22,20 @@
             "type": "image/svg+xml",
             "purpose": "any maskable"
         }
+    ],
+    "shortcuts": [
+        {
+            "name": "Cola de Delivery",
+            "short_name": "Delivery",
+            "description": "Abrir entregas a domicilio y órdenes guardadas offline",
+            "url": "/admin/delivery",
+            "icons": [
+                {
+                    "src": "/apple-touch-icon.png",
+                    "sizes": "180x180",
+                    "type": "image/png"
+                }
+            ]
+        }
     ]
 }

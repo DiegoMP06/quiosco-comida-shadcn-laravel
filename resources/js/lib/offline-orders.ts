@@ -3,7 +3,20 @@ import { Order } from '@/types/orders/orders';
 const DB_NAME = 'quiosco-delivery-offline';
 const DB_VERSION = 1;
 const STORE_NAME = 'orders';
+const STAFF_OFFLINE_KEY = 'quiosco_staff_offline_allowed';
 export const OFFLINE_ORDER_TTL_MS = 24 * 60 * 60 * 1000; // 24 horas
+
+export function markStaffOfflineAccess(allowed: boolean): void {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    if (allowed) {
+        localStorage.setItem(STAFF_OFFLINE_KEY, '1');
+    } else {
+        localStorage.removeItem(STAFF_OFFLINE_KEY);
+    }
+}
 
 export type OfflineDeliveryAddress = {
     name: string;
@@ -106,6 +119,7 @@ function serializeOrder(order: Order): OfflineDeliveryOrder {
 export async function saveDeliveryOrderOffline(
     order: Order,
 ): Promise<OfflineDeliveryOrder> {
+    markStaffOfflineAccess(true);
     const db = await openDatabase();
     const record = serializeOrder(order);
 
@@ -170,6 +184,28 @@ export async function getOfflineDeliveryOrders(): Promise<
             reject(
                 request.error ??
                     new Error('No se pudieron cargar las órdenes offline.'),
+            );
+    });
+}
+
+export async function clearOfflineDeliveryOrders(): Promise<void> {
+    markStaffOfflineAccess(false);
+
+    if (typeof indexedDB === 'undefined') {
+        return;
+    }
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+
+        tx.oncomplete = () => resolve();
+        tx.onerror = () =>
+            reject(
+                tx.error ??
+                    new Error('No se pudieron limpiar las órdenes offline.'),
             );
     });
 }

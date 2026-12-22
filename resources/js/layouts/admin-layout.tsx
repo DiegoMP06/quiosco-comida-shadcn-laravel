@@ -5,6 +5,7 @@ import users from '@/routes/admin/users';
 import categories from '@/routes/product-categories';
 import products from '@/routes/products';
 import type { Auth, BreadcrumbItem, NavItem } from '@/types';
+import { syncOfflineAccessForRole } from '@/lib/pwa';
 import { usePage } from '@inertiajs/react';
 import {
     ChefHat,
@@ -15,7 +16,7 @@ import {
     Users,
     Utensils,
 } from 'lucide-react';
-import type React from 'react';
+import React, { useEffect } from 'react';
 
 const defaultNavItems = [
     {
@@ -68,6 +69,10 @@ export default function AdminLayout({
     const {
         auth: { user },
     } = usePage<{ auth: Auth }>().props;
+
+    useEffect(() => {
+        syncOfflineAccessForRole(user.role);
+    }, [user.role]);
 
     const mainNavItems: NavItem[] = user.is_admin
         ? [...defaultNavItems, ...adminNavItems]
